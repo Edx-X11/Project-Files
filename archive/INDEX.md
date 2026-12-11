@@ -2,7 +2,7 @@
 
 _Made by `rbi archive report`. Re-run it after changing files; don't edit this file by hand._
 
-302 files · 122,297 lines · 3.8 MB
+302 files · 122,315 lines · 4.1 MB
 
 ## By language
 
@@ -10,12 +10,12 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | --- | ---: | ---: | ---: |
 | JSON | 148 | 104,404 | 2.7 MB |
 | Java | 80 | 8,738 | 376 KB |
-| Markdown | 12 | 1,668 | 99 KB |
+| Markdown | 12 | 1,686 | 100 KB |
 | CSS | 10 | 310 | 4.8 KB |
 | C | 7 | 751 | 21 KB |
 | HTML | 7 | 275 | 8.7 KB |
 | C++ | 6 | 568 | 18 KB |
-| Image | 5 | – | 470 KB |
+| Image | 5 | – | 717 KB |
 | Python | 5 | 206 | 8.3 KB |
 | BASIC | 4 | 119 | 3.8 KB |
 | Assembly | 2 | 155 | 4.4 KB |
@@ -46,7 +46,7 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | [.gitignore](.gitignore) | Other (.gitignore) | 81 | 1.1 KB | Head office |  |
 | [.replit](.replit) | Other (.replit) | 21 | 671 B | Head office |  |
 | [LICENSE.md](LICENSE.md) | Markdown | 21 | 1.0 KB | Head office |  |
-| [README.md](README.md) | Markdown | 267 | 14 KB | Head office |  |
+| [README.md](README.md) | Markdown | 270 | 14 KB | Head office |  |
 | [pom.xml](pom.xml) | Maven | 120 | 4.2 KB | Head office |  |
 | [replit.nix](replit.nix) | Nix | 7 | 98 B | Head office |  |
 
@@ -61,7 +61,7 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 
 | File | Type | Lines | Size | Branch | Owner |
 | --- | --- | ---: | ---: | --- | --- |
-| [INDEX.md](archive/INDEX.md) | Markdown | 649 | 48 KB | Head office |  |
+| [INDEX.md](archive/INDEX.md) | Markdown | 662 | 49 KB | Head office |  |
 | [README.md](archive/README.md) | Markdown | 64 | 4.1 KB | Head office | RedBaa |
 
 ### archive/assembly
@@ -420,9 +420,9 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | File | Type | Lines | Size | Branch | Owner |
 | --- | --- | ---: | ---: | --- | --- |
 | [rbi-badges.jpg](docs/brand/rbi-badges.jpg) | Image | binary | 118 KB | Head office | RedBaa |
-| [rbi-banner.jpg](docs/brand/rbi-banner.jpg) | Image | binary | 110 KB | Head office | RedBaa |
+| [rbi-banner.png](docs/brand/rbi-banner.png) | Image | binary | 312 KB | Head office | RedBaa |
 | [rbi-cast.jpg](docs/brand/rbi-cast.jpg) | Image | binary | 111 KB | Head office | RedBaa |
-| [rbi-logo.jpg](docs/brand/rbi-logo.jpg) | Image | binary | 97 KB | Head office | RedBaa |
+| [rbi-logo.png](docs/brand/rbi-logo.png) | Image | binary | 142 KB | Head office | RedBaa |
 
 ### src/main/java/io/github/edxx11/rbi
 
@@ -656,7 +656,7 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | [Architecture-and-Data-Model.md](wiki/Architecture-and-Data-Model.md) | Markdown | 163 | 7.7 KB | Head office | GreenBaa |
 | [Future-Roadmap-and-Contributing.md](wiki/Future-Roadmap-and-Contributing.md) | Markdown | 60 | 3.2 KB | Head office | GreenBaa |
 | [Getting-Started.md](wiki/Getting-Started.md) | Markdown | 98 | 3.2 KB | Head office | GreenBaa |
-| [Home.md](wiki/Home.md) | Markdown | 46 | 2.4 KB | Head office | GreenBaa |
+| [Home.md](wiki/Home.md) | Markdown | 48 | 2.5 KB | Head office | GreenBaa |
 | [Lore-and-Multiverse-Integration.md](wiki/Lore-and-Multiverse-Integration.md) | Markdown | 99 | 5.3 KB | Head office | GreenBaa |
 | [User-Guide-and-Commands.md](wiki/User-Guide-and-Commands.md) | Markdown | 162 | 9.2 KB | Head office | GreenBaa |
 | [_Sidebar.md](wiki/_Sidebar.md) | Markdown | 10 | 311 B | Head office | GreenBaa |

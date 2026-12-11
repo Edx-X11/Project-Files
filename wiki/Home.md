@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/Edx-X11/Project-Files/main/docs/brand/rbi-banner.png" alt="RBIndustries banner" width="640"></p>
+
 # RBI Archive wiki
 
 > *Welcome to RBIndustries, manufacturer of anything and everything. Please take a lanyard. Do not feed OW2.*

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/brand/rbi-banner.jpg" alt="RBIndustries seal and wordmark" width="760">
+<img src="docs/brand/rbi-banner.png" alt="RBIndustries: manufacturer of anything and everything. Est. Edinburgh, founded by RedBaa and BlueBaa" width="760">
 
 # RBI Archive
 
@@ -264,4 +264,7 @@ MIT, see [LICENSE.md](LICENSE.md). RBIndustries, the Baas, Marshintine, Harborli
 art are by EDX (RedBaa). Minecraft is a trademark of Mojang; VRChat, Unity and the other games named here
 belong to their owners. This project isn't affiliated with any of them.
 
-<div align="center"><sub>Filed by the RBI Records Department. The coffee machine is still broken.</sub></div>
+<div align="center">
+<img src="docs/brand/rbi-logo.png" alt="The RB Industries seal" width="96"><br>
+<sub>Filed by the RBI Records Department. The coffee machine is still broken.</sub>
+</div>

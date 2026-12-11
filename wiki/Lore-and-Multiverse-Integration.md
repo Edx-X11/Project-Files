@@ -95,5 +95,5 @@ the status report is a real count. The lore is the wrapping paper, not the gift.
 Fonts on the dashboard and maps: **Bitter** for text, **Anton** for display (with safe fallbacks, nothing is
 downloaded). Avoided on purpose: neon, cold greys.
 
-The art lives in `docs/brand/`: the seal and wordmark banner, the square logo, the full cast lineup and the
-character badges.
+The art lives in `docs/brand/`: the wordmark banner (`rbi-banner.png`), the round RB seal (`rbi-logo.png`),
+the full cast lineup and the character badges.

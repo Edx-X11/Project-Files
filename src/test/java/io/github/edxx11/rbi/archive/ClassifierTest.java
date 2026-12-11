@@ -11,7 +11,7 @@ class ClassifierTest {
 
     @Test
     void guessesWorldsFromPaths() {
-        assertEquals(World.MARSHINTINE, Classifier.guess("archive/minecraft-datapack/pack.mcmeta", "Minecraft pack metadata").world());
+        assertEquals(World.MARSHINTINE, Classifier.guess("datapacks/rbi-marshintine-seasons/pack.mcmeta", "Minecraft pack metadata").world());
         assertEquals(World.MARSHINTINE, Classifier.guess("lua/SeedGen.lua", "Lua").world());
         assertEquals(World.HARBORLIGHT_LOFT, Classifier.guess("Assets/Udon/Board.cs", "C#").world());
         assertEquals(World.RBIFARMS, Classifier.guess("mods/stardew/config.json", "JSON").world());

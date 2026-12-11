@@ -151,6 +151,18 @@ What `udon` catches, from real world-building sessions:
 
 It is a pattern check, not a compiler: Build & Test in the VRChat SDK is still the real proof.
 
+### 🍂 RBI Marshintine Seasons (data pack for Minecraft 26.3)
+
+[`datapacks/rbi-marshintine-seasons`](datapacks/rbi-marshintine-seasons) restyles vanilla biomes into the seasons
+of Marshintine: amber **Autumn Woods** with leaf litter, fallen oaks and pumpkin harvests, **RedBaa's Rust Woods**
+with fallen dark oaks, misty **Harbour Rainforests**, mossy **Temperate Rainforests**, and **Marshintine
+Pastures** dotted with hay bales (and the odd bale of RedBaa red and BlueBaa teal wool). Terrain, biome placement
+and structures stay vanilla, so it works on existing worlds: colours change everywhere, new features appear in
+new chunks. Drop the folder into `world/datapacks/` and `/reload`.
+
+It's built from vanilla data by `tools/build_rbi_datapack.py` and checked by `tools/check_rbi_datapack.py`
+(every reference resolves, no feature-order cycles), which CI runs on every push.
+
 ### 📦 OW2 Import/Export (`rbi crate`)
 
 ```bash
@@ -206,7 +218,8 @@ Project-Files/
 │   ├── lore/                 worlds, Baas, departments
 │   └── util/                 JSON, NBT, image sizes, atomic writes
 ├── src/test/                 JUnit 5 tests and reference placement vectors
-├── tools/reference_placement.py   independent placement reference used by the tests
+├── tools/                    placement reference for the tests; data pack build and check scripts
+├── datapacks/                RBI Marshintine Seasons (Minecraft 26.3 data pack)
 ├── archive/                  "The Basement": older projects, with salvage notes and INDEX.md
 ├── docs/brand/               RBI art
 ├── wiki/                     source of the GitHub wiki (published by CI)
@@ -247,6 +260,8 @@ More in the wiki: [Getting Started](https://github.com/Edx-X11/Project-Files/wik
 - [x] Archive, filing, search, snapshots, reports, crates, status, dashboard
 - [x] Seed survey: 15 structure types, slime chunks, farm groups, multi-filter search, SVG maps
 - [x] World inspection: UdonSharp, textures, OBJ meshes, Unity GUIDs
+- [x] RBI Marshintine Seasons data pack (26.3)
+- [ ] True RBI biomes with their own placement (needs the 26.3 server's `--reports` biome parameter list)
 - [ ] Biome checks for structure attempts (a biome source port, so "attempt" becomes "confirmed")
 - [ ] Watch mode: `rbi archive scan --watch`
 - [ ] Fix-it mode for the UdonSharp checker (suggest the `_` rename or the `InNetworkCall` guard as a patch)

@@ -1,0 +1,33 @@
+{
+  "pack": {
+    "description": [
+      {
+        "text": "RB",
+        "color": "#C8414B",
+        "bold": true
+      },
+      {
+        "text": "INDUSTRIES ",
+        "color": "#F3E6D3",
+        "bold": true
+      },
+      {
+        "text": "Marshintine Seasons",
+        "color": "#E0A458"
+      },
+      {
+        "text": "\nAutumn woods, rainforests, sheep country  [26.3]",
+        "color": "#F3E6D3"
+      }
+    ],
+    "pack_format": 121,
+    "min_format": [
+      121,
+      0
+    ],
+    "max_format": [
+      121,
+      0
+    ]
+  }
+}

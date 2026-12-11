@@ -30,6 +30,13 @@ jobs:
           java -jar target/rbi.jar --no-color archive scan
           java -jar target/rbi.jar --no-color status
           java -jar target/rbi.jar --no-color archive dupes
+      - name: Check the RBI data pack against vanilla 26.3
+        run: |
+          git clone -q --depth 1 --branch 26.3-data --filter=blob:none --sparse https://github.com/misode/mcmeta vanilla
+          git -C vanilla sparse-checkout set --skip-checks data/minecraft/worldgen data/minecraft/tags
+          python3 tools/build_rbi_datapack.py vanilla /tmp/rebuilt
+          diff -r --exclude=pack.png /tmp/rebuilt datapacks/rbi-marshintine-seasons
+          python3 tools/check_rbi_datapack.py vanilla datapacks/rbi-marshintine-seasons
       - uses: actions/upload-artifact@v4
         with:
           name: rbi-jar

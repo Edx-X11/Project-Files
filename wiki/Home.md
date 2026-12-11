@@ -43,6 +43,7 @@ java -jar target/rbi.jar serve             # local dashboard at http://127.0.0.1
 | The Seed Vault | `rbi vault` | Save, tag and find seeds you like |
 | Harborlight Building Inspection | `rbi archive udon / textures / meshes / unity` | VRChat and Unity checks |
 | OW2 Import/Export | `rbi crate` | Verified zips for moving work between machines |
+| Terrain Office | `datapacks/rbi-marshintine-seasons` | The RBI Minecraft 26.3 data pack: autumn woods, rainforests, sheep country |
 | Finance | `rbi status`, `rbi serve` | BaaBucks valuation, the status memo, the dashboard |
 
 <sub>Est. Edinburgh · Headquartered in Marshintine · Founded by RedBaa & BlueBaa</sub>

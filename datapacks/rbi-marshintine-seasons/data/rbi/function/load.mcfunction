@@ -1,0 +1,1 @@
+tellraw @a [{"text":"RB","color":"#C8414B","bold":true},{"text":"INDUSTRIES","color":"#F3E6D3","bold":true},{"text":"  Marshintine Seasons terrain office is open. New chunks only; please wipe your hooves.","color":"#E0A458"}]

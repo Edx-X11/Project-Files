@@ -44,7 +44,7 @@ doesn't expand them first.
 ### Examples
 
 ```bash
-rbi archive file "archive/minecraft-datapack/**" --world marshintine --dept surveying --tag datapack
+rbi archive file "datapacks/**" --world marshintine --dept surveying --tag datapack
 rbi archive file README.md --notes "Rewrite after the RBI rebrand"
 rbi archive search "TODO" --content --world harborlight
 rbi archive list --owner redbaa --format csv --out redbaa.csv

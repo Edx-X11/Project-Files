@@ -78,6 +78,7 @@ office). Hand filing always wins.
 | Verified zip transfer | OW2 Black-Market Import/Export |
 | Valuation and summary | The Quarterly Status Report |
 | `archive/` folder | The Basement |
+| `datapacks/rbi-marshintine-seasons` | The Terrain Office's Marshintine Seasons |
 
 If you'd rather have none of this: `--format csv` and `--format json` output is plain data, and every number in
 the status report is a real count. The lore is the wrapping paper, not the gift.

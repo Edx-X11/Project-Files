@@ -16,7 +16,6 @@ The generated catalogue of the whole repository is in [INDEX.md](INDEX.md) (rebu
 | `java-prototype/` | The original `Main.java` + `SeedGenerator.java` seed finder, and the old README | Superseded by `rbi seed`. See the notes below. |
 | `javascript/` | Two seed scripts that used to sit in `src/main/java/scripts/` | Their "village check" is a random coin flip, not Minecraft's placement. |
 | `lua/` | Two Lua seed generators | Same idea as the JavaScript; no real structure maths. |
-| `minecraft-datapack/` | A custom terrain data pack ("beta seeds") | Does not load as-is. See below. |
 | `python/` | An OpenAI seed idea generator, a mail sender, a performance logger, a backup script | Credentials were placeholders; read before running. |
 | `rust-backup-logger/` | A file backup logger in Rust | Doesn't compile yet (see below). `cargo.toml` was renamed `Cargo.toml`. |
 | `c/` | TCP client and server, Linux kernel module experiments, a file downloader | Learning code. The kernel modules need kernel headers and root to load: don't load them on a machine you care about. |
@@ -37,15 +36,12 @@ These come from the code review that went with the RBI Archive rewrite.
   `random_spread` placement and is checked against 10,885 reference values (`tools/reference_placement.py`).
 - JUnit 4.12 was a compile-scope dependency and nothing used it.
 
-**`minecraft-datapack/`**
-- Files are under `data/dimension/...` and `data/beta-seeds/...`, but the overworld settings have to be in
-  `data/minecraft/...` to replace anything.
-- 692 references point at a `hybrid_beta:` namespace that isn't in the pack, so the game refuses to load it.
-  The names suggest it started from the third-party *Hybrid Beta* pack: check that pack's licence before
-  publishing anything derived from it.
-- Several files aren't valid JSON; `gravel_beach.json` and `sand_beach.json` are identical (`rbi archive dupes`).
-- Minecraft 26.x renamed several data-pack fields, so even a fixed copy needs a pass against the target
-  version's vanilla data.
+**The old terrain data pack** (removed)
+- It lived in `minecraft-datapack/`. It was a 1.20.2 copy of a third-party "Hybrid Beta" pack: 692 references to
+  a `hybrid_beta:` namespace that wasn't included, files in the wrong folders, and invalid JSON, so it never loaded.
+- Renaming someone else's pack doesn't make it ours, so it was replaced rather than renamed: the original RBI
+  pack is [`datapacks/rbi-marshintine-seasons`](../datapacks/rbi-marshintine-seasons) (Minecraft 26.3). The old
+  files are still in git history.
 
 **`python/`**
 - `seed-gen-openai.py` and `auto-mail.py` had placeholder secrets in the source. Put real ones in environment

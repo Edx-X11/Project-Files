@@ -81,10 +81,19 @@ snapshots contain it. Restores re-hash every object before writing it.
 spreadsheets intact. Each seed has a name, notes, tags, a Minecraft version, the date it was added, and the original text if it was
 typed as words.
 
-### Crates (`*.crate.zip`)
+### Crates (`*.rbicrate`)
 
-An ordinary zip with `rbi-crate.json` at the root: `"format": "rbi-crate"`, the label, the time, and for every
-file its path, size, SHA-256, world, owner, department, tags and notes.
+A zip with a fixed layout, the same trick `.jar`, `.odt` and `.epub` use:
+
+1. **`mimetype`**, first and stored uncompressed, containing `application/vnd.rbi.crate`. Because a zip's first
+   local header is 30 bytes and then the name, the bytes `mimetypeapplication/vnd.rbi.crate` always sit at
+   offset 30. That is the signature desktops (shared-mime-info magic) and `Crate.hasSignature` look for.
+2. **`files/...`**, the packed files, deflated.
+3. **`rbi-crate.json`**: `"format": "rbi-crate"`, `"formatVersion": 2`, the label, the time, and for every file its
+   path, size, SHA-256, world, owner, department, tags and notes.
+
+The zip comment says which tool opens it. Older crates (`*.crate.zip`, format 1) have no `mimetype` entry and
+still open; `rbi crate open` notes that they're the older format.
 
 ## BaaBucks
 

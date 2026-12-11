@@ -1,8 +1,10 @@
 #!/bin/sh
 # RBI Archive installer for macOS and Linux.
 #   curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh
-# Installs the latest rbi.jar (checked against its SHA-256) and the rbi launcher into ~/.rbi/bin.
-# Set RBI_INSTALL to use another folder. Re-run any time; `rbi update` does the same from inside rbi.
+# Installs the latest rbi.jar and the rbi launcher into ~/.rbi/bin, checking every download against the
+# release's SHA256SUMS. On Linux it also registers the .rbicrate file type (icon, and double-click opens it
+# with rbi). Set RBI_INSTALL to use another folder; RBI_NO_FILE_TYPE=1 skips the file type.
+# Re-run any time; `rbi update` updates the jar from inside rbi.
 set -eu
 
 REPO="Edx-X11/Project-Files"
@@ -18,23 +20,70 @@ elif command -v shasum >/dev/null 2>&1; then SHA="shasum -a 256"
 else fail "This installer needs sha256sum or shasum."; fi
 
 say "RBINDUSTRIES  ·  installing RBI Archive into $DEST"
-mkdir -p "$DEST"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
-curl -fsSL "$BASE/rbi.jar" -o "$TMP/rbi.jar"
-curl -fsSL "$BASE/rbi.jar.sha256" -o "$TMP/rbi.jar.sha256"
-curl -fsSL "$BASE/rbi" -o "$TMP/rbi"
+fetch() {  # fetch NAME: download from the release and check it against SHA256SUMS
+  curl -fsSL "$BASE/$1" -o "$TMP/$1"
+  want=$(grep "  $1\$" "$TMP/SHA256SUMS" | cut -d' ' -f1)
+  [ -n "$want" ] || fail "$1 isn't listed in SHA256SUMS. Nothing was installed."
+  got=$($SHA "$TMP/$1" | cut -d' ' -f1)
+  [ "$want" = "$got" ] || fail "Checksum mismatch for $1: the download was damaged or changed. Nothing was installed."
+}
 
-EXPECTED=$(cut -d' ' -f1 < "$TMP/rbi.jar.sha256")
-ACTUAL=$($SHA "$TMP/rbi.jar" | cut -d' ' -f1)
-[ "$EXPECTED" = "$ACTUAL" ] || fail "Checksum mismatch: the download was damaged or changed. Nothing was installed."
+curl -fsSL "$BASE/SHA256SUMS" -o "$TMP/SHA256SUMS"
+fetch rbi.jar
+fetch rbi
 
+mkdir -p "$DEST"
 mv -f "$TMP/rbi.jar" "$DEST/rbi.jar"
 mv -f "$TMP/rbi" "$DEST/rbi"
 chmod +x "$DEST/rbi"
+say "Installed rbi. Checksums OK."
 
-say "Installed. Checksum OK."
+# ---------------------------------------------------------------- .rbicrate file type (Linux desktops)
+if [ "$(uname -s)" = "Linux" ] && [ -z "${RBI_NO_FILE_TYPE:-}" ]; then
+  DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+  for size in 48 64 128 256; do
+    fetch "crate-$size.png"
+    mkdir -p "$DATA/icons/hicolor/${size}x${size}/mimetypes" "$DATA/icons/hicolor/${size}x${size}/apps"
+    cp "$TMP/crate-$size.png" "$DATA/icons/hicolor/${size}x${size}/mimetypes/application-vnd.rbi.crate.png"
+    cp "$TMP/crate-$size.png" "$DATA/icons/hicolor/${size}x${size}/apps/rbi-crate.png"
+  done
+  mkdir -p "$DATA/mime/packages" "$DATA/applications"
+  cat > "$DATA/mime/packages/rbi-crate.xml" <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/vnd.rbi.crate">
+    <comment>RBI crate</comment>
+    <sub-class-of type="application/zip"/>
+    <icon name="application-vnd.rbi.crate"/>
+    <magic priority="80">
+      <match type="string" offset="30" value="mimetypeapplication/vnd.rbi.crate"/>
+    </magic>
+    <glob pattern="*.rbicrate" weight="60"/>
+  </mime-type>
+</mime-info>
+XML
+  cat > "$DATA/applications/rbi-crate.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=RBI Crate
+Comment=Look inside an RBI crate and unpack it
+Exec="$DEST/rbi" crate open %f --pause
+Icon=rbi-crate
+Terminal=true
+NoDisplay=true
+MimeType=application/vnd.rbi.crate;
+DESKTOP
+  command -v update-mime-database >/dev/null 2>&1 && update-mime-database "$DATA/mime" >/dev/null 2>&1 || true
+  command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$DATA/applications" >/dev/null 2>&1 || true
+  command -v xdg-mime >/dev/null 2>&1 && xdg-mime default rbi-crate.desktop application/vnd.rbi.crate >/dev/null 2>&1 || true
+  command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$DATA/icons/hicolor" >/dev/null 2>&1 || true
+  for k in kbuildsycoca6 kbuildsycoca5; do command -v $k >/dev/null 2>&1 && { $k >/dev/null 2>&1 || true; break; }; done
+  say "Registered .rbicrate files: double-click one to look inside and unpack it."
+fi
+
 if ! command -v java >/dev/null 2>&1; then
   echo "Next: install Java 21 or newer (https://adoptium.net/), then run: rbi help"
 fi

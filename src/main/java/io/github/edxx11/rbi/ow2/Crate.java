@@ -21,17 +21,35 @@ import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 /**
- * OW2's black-market crates: a zip of archived files plus a manifest of their hashes and filing, for moving
- * work between machines, worlds or people. Unpacking checks every file against the manifest, refuses paths
- * that would land outside the target folder, and stops oversized ("zip bomb") crates.
+ * OW2's black-market crates: the {@code .rbicrate} file type, for moving work between machines, worlds or people.
+ *
+ * <p>A crate is a zip container with a fixed start, the way {@code .jar}, {@code .epub} and {@code .odt} files are:
+ * <ol>
+ *   <li>{@code mimetype}, stored uncompressed, containing {@value #MEDIA_TYPE}. That puts the bytes
+ *       {@code mimetypeapplication/vnd.rbi.crate} at offset 30 of every crate, which is how systems recognise one
+ *       whatever it's called;</li>
+ *   <li>{@code files/...}: the files, deflated;</li>
+ *   <li>{@code rbi-crate.json}: the manifest (label, who packed it, and every file's size, SHA-256 and filing).</li>
+ * </ol>
+ * Because it's a zip, 7-Zip or WinRAR can still open a crate in an emergency. Unpacking with rbi checks every file
+ * against the manifest, refuses paths that would land outside the target folder, and stops oversized ("zip bomb")
+ * crates. Crates from before 2.2 ({@code .crate.zip}, no {@code mimetype}) still open.
  */
 public final class Crate {
 
+    /** The crate media type, also the contents of the {@code mimetype} entry. */
+    public static final String MEDIA_TYPE = "application/vnd.rbi.crate";
+    public static final String EXTENSION = ".rbicrate";
+    public static final int FORMAT_VERSION = 2;
+    static final String MIMETYPE = "mimetype";
+    /** Where the media type starts in every crate: the 30-byte local file header plus the 8-byte name. */
+    static final int SIGNATURE_OFFSET = 30 + MIMETYPE.length();
     static final String MANIFEST = "rbi-crate.json";
     static final String FILES = "files/";
     /** Total unpacked size allowed. */
@@ -69,6 +87,18 @@ public final class Crate {
             Files.createDirectories(dir);
             Path tmp = Files.createTempFile(dir, ".crate-", ".tmp");
             try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(tmp))) {
+                zip.setComment("RBI crate: open it with rbi (https://edx-x11.github.io/Project-Files/)");
+                byte[] type = MEDIA_TYPE.getBytes(StandardCharsets.US_ASCII);
+                ZipEntry mt = new ZipEntry(MIMETYPE);
+                mt.setMethod(ZipEntry.STORED);
+                mt.setSize(type.length);
+                mt.setCompressedSize(type.length);
+                CRC32 crc = new CRC32();
+                crc.update(type);
+                mt.setCrc(crc.getValue());
+                zip.putNextEntry(mt);
+                zip.write(type);
+                zip.closeEntry();
                 for (ArchiveEntry e : entries) {
                     Path src = root.resolve(e.path());
                     if (!Files.isRegularFile(src)) continue;
@@ -94,6 +124,7 @@ public final class Crate {
                 }
                 Map<String, Object> head = new LinkedHashMap<>();
                 head.put("format", "rbi-crate");
+                head.put("formatVersion", FORMAT_VERSION);
                 head.put("label", label == null || label.isBlank() ? "Unlabelled crate" : label);
                 head.put("packedBy", "OW2 Import/Export, RBIndustries");
                 head.put("packedAt", Instant.now().toString());
@@ -107,6 +138,40 @@ public final class Crate {
             throw new UncheckedIOException("Couldn't pack the crate: " + e.getMessage(), e);
         }
         return new Packed(out, manifest.size(), total);
+    }
+
+    /** Whether the file starts like a {@code .rbicrate} (the {@code mimetype} entry). Older crates don't. */
+    public static boolean hasSignature(Path file) {
+        byte[] want = (MIMETYPE + MEDIA_TYPE).getBytes(StandardCharsets.US_ASCII);
+        try (InputStream in = Files.newInputStream(file)) {
+            byte[] head = in.readNBytes(SIGNATURE_OFFSET + MEDIA_TYPE.length());
+            if (head.length < SIGNATURE_OFFSET + MEDIA_TYPE.length()) return false;
+            if (head[0] != 'P' || head[1] != 'K' || head[2] != 3 || head[3] != 4) return false;
+            return java.util.Arrays.equals(head, 30, head.length, want, 0, want.length);
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /** {@code name.rbicrate} for a name without an extension; anything else is left alone. */
+    public static Path withExtension(Path p) {
+        String n = p.getFileName().toString();
+        return n.contains(".") ? p : p.resolveSibling(n + EXTENSION);
+    }
+
+    /** The folder a crate unpacks into by default: next to it, named after it, never an existing folder. */
+    public static Path defaultDestination(Path crate) {
+        String n = crate.getFileName().toString();
+        for (String ext : new String[]{".crate.zip", EXTENSION, ".crate", ".zip"}) {
+            if (n.toLowerCase(java.util.Locale.ROOT).endsWith(ext) && n.length() > ext.length()) {
+                n = n.substring(0, n.length() - ext.length());
+                break;
+            }
+        }
+        Path dir = crate.toAbsolutePath().getParent();
+        Path d = dir.resolve(n);
+        for (int i = 2; Files.exists(d); i++) d = dir.resolve(n + " (" + i + ")");
+        return d;
     }
 
     /** Reads only the manifest: what's inside, without unpacking. */

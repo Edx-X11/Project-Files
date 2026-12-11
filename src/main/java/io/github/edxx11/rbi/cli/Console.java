@@ -22,6 +22,32 @@ public final class Console {
         return System.console() != null && System.getenv("NO_COLOR") == null && !"dumb".equals(System.getenv("TERM"));
     }
 
+    /** Where answers to questions come from (System.in; tests swap it). */
+    private static java.io.BufferedReader input = new java.io.BufferedReader(
+            new java.io.InputStreamReader(System.in, java.nio.charset.StandardCharsets.UTF_8));
+
+    static void useInput(java.io.Reader r) {
+        input = new java.io.BufferedReader(r);
+    }
+
+    /** Asks a question and reads one line; empty when there's nobody to answer (end of input). */
+    public String ask(String question) {
+        out.print(question);
+        out.flush();
+        try {
+            String line = input.readLine();
+            return line == null ? "" : line.strip();
+        } catch (java.io.IOException e) {
+            return "";
+        }
+    }
+
+    /** A yes/no question where only an explicit yes counts. */
+    public boolean confirm(String question) {
+        String a = ask(question + " [y/N] ").toLowerCase(java.util.Locale.ROOT);
+        return a.equals("y") || a.equals("yes");
+    }
+
     public PrintStream err() {
         return err;
     }

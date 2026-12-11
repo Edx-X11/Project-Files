@@ -20,26 +20,26 @@ Check with `java -version`. To build from source you also need Maven (`winget in
 
 ```bash
 # macOS and Linux: installs into ~/.rbi/bin
-curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh
+curl -fsSL https://edx-x11.github.io/rbi/install.sh | sh
 ```
 
 ```powershell
 # Windows: installs into %LOCALAPPDATA%\RBI\bin and adds it to your PATH
-irm https://edx-x11.github.io/Project-Files/install.ps1 | iex
+irm https://edx-x11.github.io/rbi/install.ps1 | iex
 ```
 
 Both scripts are short: read them first if you like
-([install.sh](https://github.com/Edx-X11/Project-Files/blob/main/dist/install.sh),
-[install.ps1](https://github.com/Edx-X11/Project-Files/blob/main/dist/install.ps1)).
+([install.sh](https://github.com/Edx-X11/rbi/blob/main/dist/install.sh),
+[install.ps1](https://github.com/Edx-X11/rbi/blob/main/dist/install.ps1)).
 
-**By hand**: download `rbi.jar` from the [latest release](https://github.com/Edx-X11/Project-Files/releases/latest)
+**By hand**: download `rbi.jar` from the [latest release](https://github.com/Edx-X11/rbi/releases/latest)
 and run `java -jar rbi.jar help`.
 
 **From source**:
 
 ```bash
-git clone https://github.com/Edx-X11/Project-Files.git
-cd Project-Files
+git clone https://github.com/Edx-X11/rbi.git
+cd rbi
 mvn -B package          # compiles, runs the tests, writes target/rbi.jar
 ```
 

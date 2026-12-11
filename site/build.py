@@ -22,8 +22,8 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "Edx-X11/Project-Files"
-SITE_URL = "https://edx-x11.github.io/Project-Files/"
+REPO = "Edx-X11/rbi"
+SITE_URL = "https://edx-x11.github.io/rbi/"
 RELEASES = f"https://github.com/{REPO}/releases"
 
 GUIDE = [  # (wiki file, page, nav title)
@@ -174,8 +174,8 @@ def home(svg: str, sites: int, status: str, rel: dict | None) -> str:
         f'<div class="swatch" style="background:{bg};color:{ink}">{esc(n)}<small>was: {esc(b)}</small></div>'
         for n, bg, ink, b in SEASONS)
     commands = {
-        "unix": ("Mac and Linux", "curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh"),
-        "windows": ("Windows", "irm https://edx-x11.github.io/Project-Files/install.ps1 | iex"),
+        "unix": ("Mac and Linux", "curl -fsSL https://edx-x11.github.io/rbi/install.sh | sh"),
+        "windows": ("Windows", "irm https://edx-x11.github.io/rbi/install.ps1 | iex"),
         "update": ("Update", "rbi update"),
     }
     tabs = "".join(
@@ -287,7 +287,7 @@ def build(args) -> None:
 <section class="band"><h2>This page went to OW2</h2>
 <p class="intro">It isn't here. It might have been moved, or traded to a dealer between worlds.</p>
 <div class="actions"><a class="button" href="index.html">Back to the lobby</a></div></section>""", "", "Page not found.")
-                              .replace("<head>", '<head>\n<base href="/Project-Files/">', 1), encoding="utf-8")
+                              .replace("<head>", '<head>\n<base href="/rbi/">', 1), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     print(f"Built {out}: home + {len(GUIDE)} guide pages, {sites} map sites")
 

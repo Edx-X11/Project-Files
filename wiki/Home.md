@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Edx-X11/Project-Files/main/docs/brand/rbi-banner.png" alt="RBIndustries banner" width="640"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Edx-X11/rbi/main/docs/brand/rbi-banner.png" alt="RBIndustries banner" width="640"></p>
 
 # RBI Archive wiki
 

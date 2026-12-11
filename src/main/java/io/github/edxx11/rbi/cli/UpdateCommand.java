@@ -30,7 +30,7 @@ public final class UpdateCommand implements Command {
         return """
                 rbi update [--check] [--jar PATH]
 
-                Asks GitHub for the newest release of Edx-X11/Project-Files. If it's newer than this one,
+                Asks GitHub for the newest release of Edx-X11/rbi. If it's newer than this one,
                 downloads rbi.jar, checks it against the release's SHA-256, and replaces this jar (the old
                 one is kept as rbi.jar.old). On Windows the running jar is locked, so the new one waits as
                 rbi.jar.next and the rbi.cmd launcher swaps it in next time.

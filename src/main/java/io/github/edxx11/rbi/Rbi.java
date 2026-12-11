@@ -1,6 +1,7 @@
 package io.github.edxx11.rbi;
 
 import io.github.edxx11.rbi.cli.ArchiveCommand;
+import io.github.edxx11.rbi.cli.BaafetchCommand;
 import io.github.edxx11.rbi.cli.Command;
 import io.github.edxx11.rbi.cli.Console;
 import io.github.edxx11.rbi.cli.CrateCommand;
@@ -34,7 +35,7 @@ public final class Rbi {
     public static final String VERSION = Optional.ofNullable(Rbi.class.getPackage().getImplementationVersion()).orElse("dev");
 
     private static final List<Command> COMMANDS = List.of(new StatusCommand(), new ArchiveCommand(), new CrateCommand(),
-            new SeedCommand(), new VaultCommand(), new ServeCommand(), new UpdateCommand());
+            new SeedCommand(), new VaultCommand(), new ServeCommand(), new BaafetchCommand(), new UpdateCommand());
 
     private Rbi() {
     }
@@ -124,10 +125,10 @@ public final class Rbi {
         c.println("Usage: rbi <command> [options]");
         c.println();
         for (Command cmd : COMMANDS) {
-            c.println("  " + c.accent(String.format("%-8s", cmd.name())) + cmd.summary());
+            c.println("  " + c.accent(String.format("%-9s", cmd.name())) + cmd.summary());
         }
-        c.println("  " + c.accent(String.format("%-8s", "help")) + "rbi help <command> for details");
-        c.println("  " + c.accent(String.format("%-8s", "version")) + "show the version");
+        c.println("  " + c.accent(String.format("%-9s", "help")) + "rbi help <command> for details");
+        c.println("  " + c.accent(String.format("%-9s", "version")) + "show the version");
         c.println();
         c.println(c.dim("Start here:  rbi archive scan   then   rbi status"));
         c.println(c.dim("Seeds:       rbi seed info \"Marshintine\"   or   rbi seed search --require group:swamp_hut:3000:4"));

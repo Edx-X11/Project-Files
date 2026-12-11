@@ -151,6 +151,27 @@ A crate is an ordinary zip plus `rbi-crate.json`: each file's path, size, SHA-25
 files that don't match the manifest ("counterfeit"), files that aren't listed, and paths that try to leave the
 target folder. Limits: 2 GB per file, 100,000 files.
 
+## `rbi baafetch`: the Baa Pen
+
+```bash
+rbi baafetch              # your machine beside a RedBaa
+rbi baafetch --baa blue   # ...or a BlueBaa
+rbi baafetch --plain      # gromfetch's exact output, for pasting or scripts
+```
+
+[gromfetch](https://github.com/Edx-X11/Gromfetch), rewritten in Java so it ships inside `rbi.jar`. It shows the same
+lines and reads them the same way:
+
+| Line | Linux | Windows | macOS |
+|---|---|---|---|
+| OS, kernel | `/etc/os-release`, `/proc/sys/kernel/osrelease` | the registry (`CurrentVersion`); build 22000+ is reported as Windows 11 | `sw_vers`, `uname -r` |
+| Uptime | `/proc/uptime` | PowerShell `TickCount64` | `sysctl kern.boottime` |
+| CPU, cores | `/proc/cpuinfo` | the registry, plus `Win32_Processor` cores | `sysctl` |
+| Memory | `/proc/meminfo` | Java's total physical memory | Java's total physical memory |
+| GPU (every one) | `lspci` (install `pciutils`) | `Win32_VideoController`; Microsoft's software renderer only when there's no real card | `system_profiler` |
+
+Anything it can't read shows as `Unknown`, and each outside program gets six seconds at most.
+
 ## `rbi update`
 
 | Command | What it does |

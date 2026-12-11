@@ -22,6 +22,11 @@ public final class Console {
         return System.console() != null && System.getenv("NO_COLOR") == null && !"dumb".equals(System.getenv("TERM"));
     }
 
+    /** Whether output is coloured. */
+    public boolean colour() {
+        return colour;
+    }
+
     public PrintStream err() {
         return err;
     }

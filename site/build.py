@@ -53,6 +53,8 @@ FLOORS = [
     ("3", "The Seed Vault", "rbi vault", "Keep the seeds worth keeping, with names, notes and tags. Export them as CSV, JSON or Markdown."),
     ("4", "Harborlight Building Inspection", "rbi archive udon", "For VRChat and Unity worlds: UdonSharp methods any player can "
      "trigger, editor tools that set fields that don't exist, texture sets, OBJ meshes and broken .meta GUIDs."),
+    ("6", "The Baa Pen", "rbi baafetch", "gromfetch, RBI edition: your machine's OS, CPU, memory and every GPU, "
+     "beside a RedBaa or a BlueBaa. Linux, Windows and macOS."),
     ("5", "The Terrain Office", "datapacks/", "RBI Marshintine Seasons, a Minecraft 26.3 data pack: autumn woods, "
      "harbour rainforests and sheep country."),
     ("B", "OW2 Import/Export", "rbi crate", "Pack files into a crate with a manifest of SHA-256 hashes. Unpacking refuses "

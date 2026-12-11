@@ -75,6 +75,7 @@ The installers download the latest `rbi.jar`, check its SHA-256 and put an `rbi`
 ```bash
 rbi archive scan        # index this folder
 rbi status              # the quarterly status report
+rbi baafetch            # this machine's details, beside a Baa
 rbi update              # install a newer release when there is one
 ```
 
@@ -183,6 +184,26 @@ rbi crate unpack harborlight.crate.zip --to ../elsewhere   # refuses tampered, e
 ```
 
 OW2 deals between worlds. OW2 does not ask questions. OW2 *does* check every SHA-256.
+
+### 🐑 The Baa Pen (`rbi baafetch`)
+
+```text
+    .-~~~-.-~~~-.       edx@marshintine
+   (  ~   ~   ~  )_     ────────────────
+  (  ~   RB    ~ (o o)  OS      Arch Linux x86_64
+   (  ~   ~   ~  )\_/   Kernel  6.18.4-arch1-1
+    `-~~~-'-~~~-'       Uptime  2 days 7 hours 33 minutes
+      ||      ||        CPU     AMD Ryzen 7 7800X3D 8-Core Processor
+                        Cores   8 (16 threads)
+                        Memory  31944 MB
+                        GPU     NVIDIA Corporation AD107 [GeForce RTX 4060]
+                        rbi     2.1 on Java 21
+```
+
+[gromfetch](https://github.com/Edx-X11/Gromfetch), RBI edition: the same lines read the same way (OS, kernel,
+uptime, CPU, cores, memory and every GPU), beside a Baa in company colours. `--baa blue` swaps RedBaa for BlueBaa;
+`--plain` prints gromfetch's exact output with no Baa and no colour. Works on Linux, Windows and macOS. Want it in
+every new terminal? `echo 'rbi baafetch' >> ~/.bashrc`.
 
 ### 💰 Finance: the status report (`rbi status`) and the dashboard (`rbi serve`)
 

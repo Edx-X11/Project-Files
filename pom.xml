@@ -6,7 +6,8 @@
 
   <groupId>io.github.edx-x11</groupId>
   <artifactId>rbi-archive</artifactId>
-  <version>2.0.0</version>
+  <!-- CI sets the release version: mvn -Drevision=2.1.57 package. Local builds say 2.1-dev. -->
+  <version>${revision}</version>
   <packaging>jar</packaging>
 
   <name>RBI Corporate Archive</name>
@@ -24,6 +25,7 @@
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <revision>2.1-dev</revision>
     <main.class>io.github.edxx11.rbi.Rbi</main.class>
     <junit.version>5.11.4</junit.version>
   </properties>
@@ -101,6 +103,11 @@
               <transformers>
                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                   <mainClass>${main.class}</mainClass>
+                  <manifestEntries>
+                    <Implementation-Title>RBI Archive</Implementation-Title>
+                    <Implementation-Version>${project.version}</Implementation-Version>
+                    <Implementation-Vendor>RBIndustries</Implementation-Vendor>
+                  </manifestEntries>
                 </transformer>
               </transformers>
             </configuration>

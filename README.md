@@ -12,7 +12,8 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/Edx-X11/Project-Files/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=241A17&color=4FA3A8)](https://github.com/Edx-X11/Project-Files/actions/workflows/ci.yml)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-4FA3A8?style=for-the-badge&labelColor=241A17)](pom.xml)
 [![Licence](https://img.shields.io/badge/licence-MIT-C8414B?style=for-the-badge&labelColor=241A17)](LICENSE.md)
-[![Wiki](https://img.shields.io/badge/read%20the-wiki-F3E6D3?style=for-the-badge&labelColor=241A17)](https://github.com/Edx-X11/Project-Files/wiki)
+[![Latest release](https://img.shields.io/github/v/release/Edx-X11/Project-Files?style=for-the-badge&labelColor=241A17&color=E0A458&label=latest)](https://github.com/Edx-X11/Project-Files/releases/latest)
+[![Website](https://img.shields.io/badge/website-edx--x11.github.io-F3E6D3?style=for-the-badge&labelColor=241A17)](https://edx-x11.github.io/Project-Files/)
 
 <sub>Est. Edinburgh · Headquartered in Marshintine · Founded by RedBaa &amp; BlueBaa</sub>
 
@@ -57,25 +58,35 @@ dashboard) for people who keep many small projects across many games:
 
 ## Quick start
 
-You need **Java 21** (Temurin, Zulu, Microsoft, any of them). Maven is only needed to build.
+You need **Java 21** or newer ([Temurin](https://adoptium.net/) is a good choice).
 
 ```bash
-git clone https://github.com/Edx-X11/Project-Files.git
-cd Project-Files
-mvn -B package                         # builds target/rbi.jar and runs the tests
-java -jar target/rbi.jar archive scan  # index this folder
-java -jar target/rbi.jar status        # the quarterly status report
+# macOS and Linux
+curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh
 ```
 
-Or grab `rbi.jar` from the [latest release](https://github.com/Edx-X11/Project-Files/releases) and skip
-Maven entirely. Every command has help: `java -jar rbi.jar help archive`.
+```powershell
+# Windows (PowerShell)
+irm https://edx-x11.github.io/Project-Files/install.ps1 | iex
+```
 
-Tip: make an alias so you can type `rbi` like the examples below.
+The installers download the latest `rbi.jar`, check its SHA-256 and put an `rbi` command on your PATH. Then:
 
 ```bash
-alias rbi='java -jar ~/tools/rbi.jar'                       # bash / zsh
-function rbi { java -jar $HOME\tools\rbi.jar @args }       # PowerShell
+rbi archive scan        # index this folder
+rbi status              # the quarterly status report
+rbi update              # install a newer release when there is one
 ```
+
+Prefer to do it by hand? Download [`rbi.jar`](https://github.com/Edx-X11/Project-Files/releases/latest/download/rbi.jar)
+and run `java -jar rbi.jar help`. To build from source: `mvn -B package` makes `target/rbi.jar`.
+
+### Updates
+
+Every change to the tool on `main` is built, tested and published as a release automatically, with the jar,
+its checksum, the launchers and the data pack attached. `rbi` checks once a day (in the background, never
+in CI) and mentions a newer version after a command; `rbi update` downloads it, verifies the SHA-256 and swaps
+it in. Nothing installs itself. Set `RBI_NO_UPDATE_CHECK=1` to turn the daily check off.
 
 ## A tour of the departments
 
@@ -222,7 +233,9 @@ Project-Files/
 ├── datapacks/                RBI Marshintine Seasons (Minecraft 26.3 data pack)
 ├── archive/                  "The Basement": older projects, with salvage notes and INDEX.md
 ├── docs/brand/               RBI art
-├── wiki/                     source of the GitHub wiki (published by CI)
+├── wiki/                     source of the GitHub wiki and the website's guide pages
+├── site/                     the website: build script, styles, fonts
+├── dist/                     launchers (rbi, rbi.cmd) and installers
 └── .github/workflows/        CI, releases and wiki publishing
 ```
 
@@ -233,8 +246,9 @@ mvn -B verify            # compile with -Xlint:all, run every test, build target
 mvn -B -q exec:java -Dexec.args="seed info Marshintine"   # run without building the jar
 ```
 
-CI builds on every push and pull request, smoke-tests the jar, and attaches it to a GitHub release when
-you push a `v*` tag.
+CI builds on every push and pull request, smoke-tests the jar, checks the data pack and builds the website.
+Merging to `main` then does the rest: **Release** publishes `v<series>.<build>` (the series, like `2.1`, is
+`<revision>` in `pom.xml`) and **Pages** rebuilds [the website](https://edx-x11.github.io/Project-Files/).
 
 **Replit**: import the repository and press **Run**. It builds the jar and prints the status report; then
 use the Shell tab (`java -jar target/rbi.jar help`). The dashboard only listens on 127.0.0.1, so it isn't

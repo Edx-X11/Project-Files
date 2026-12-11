@@ -43,6 +43,15 @@
 6. Changing structure maths? Regenerate the vectors with `python3 tools/reference_placement.py` and explain
    in the pull request where the new values come from.
 
+### How releases work
+
+You don't make releases by hand. When a change to the tool lands on `main`, the **Release** workflow builds and
+tests it as version `<series>.<build>` and publishes `rbi.jar`, `rbi.jar.sha256`, the launchers, the installers
+and the data pack. `rbi update` and the installers pick it up straight away, and the **Pages** workflow rebuilds
+the website with the new version.
+
+The series (`2.1`) is `<revision>` in `pom.xml`. Change it for a bigger step (`2.2-dev`, `3.0-dev`).
+
 ### Code style
 
 - Java 21: records, sealed interfaces, switch expressions, `var` where the type is obvious.

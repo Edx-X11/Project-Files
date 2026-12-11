@@ -22,6 +22,10 @@ public final class Console {
         return System.console() != null && System.getenv("NO_COLOR") == null && !"dumb".equals(System.getenv("TERM"));
     }
 
+    public PrintStream err() {
+        return err;
+    }
+
     public PrintStream out() {
         return out;
     }

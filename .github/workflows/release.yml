@@ -1,0 +1,88 @@
+name: Release
+
+# Every change to the tool on main becomes a release: rbi.jar, its SHA-256, the launchers, the
+# installers and the data pack, all attached to a GitHub release that `rbi update` and the installers
+# pick up. Versions are <series>.<build>: the series (e.g. 2.1) is <revision> in pom.xml.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'pom.xml'
+      - 'dist/**'
+      - 'datapacks/**'
+      - 'tools/**'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Work out the version
+        id: version
+        run: |
+          series=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' pom.xml | head -1 | sed 's/-dev$//')
+          [ -n "$series" ] || { echo "No <revision> in pom.xml"; exit 1; }
+          version="$series.${GITHUB_RUN_NUMBER}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $version"
+
+      - name: Build and test
+        run: mvn -B -ntp -Drevision=${{ steps.version.outputs.version }} verify
+
+      - name: Check the jar knows its version
+        run: |
+          got=$(java -jar target/rbi.jar version)
+          echo "$got"
+          case "$got" in "rbi ${{ steps.version.outputs.version }} "*) ;; *) echo "Wrong version in the jar"; exit 1;; esac
+
+      - name: Package the release
+        run: |
+          mkdir -p release
+          cp target/rbi.jar release/rbi.jar
+          (cd release && sha256sum rbi.jar > rbi.jar.sha256)
+          cp dist/rbi dist/rbi.cmd dist/install.sh dist/install.ps1 release/
+          (cd datapacks && zip -qr ../release/rbi-marshintine-seasons.zip rbi-marshintine-seasons)
+          (cd release && sha256sum rbi rbi.cmd install.sh install.ps1 rbi-marshintine-seasons.zip >> SHA256SUMS && cat rbi.jar.sha256 >> SHA256SUMS)
+          ls -la release
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          cat > notes.md <<NOTES
+          **Install or update**
+
+          - Already have rbi? \`rbi update\`
+          - macOS / Linux: \`curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh\`
+          - Windows (PowerShell): \`irm https://edx-x11.github.io/Project-Files/install.ps1 | iex\`
+          - Or download \`rbi.jar\` below and run \`java -jar rbi.jar\` (Java 21+).
+
+          \`rbi-marshintine-seasons.zip\` is the Minecraft 26.3 data pack: unzip it into \`world/datapacks/\`.
+          Every file's SHA-256 is in \`SHA256SUMS\`.
+
+          NOTES
+          gh release create "v$VERSION" release/* \
+            --title "RBI Archive $VERSION" \
+            --notes-file notes.md \
+            --generate-notes \
+            --target "$GITHUB_SHA" \
+            --latest
+          echo "### Released RBI Archive $VERSION" >> "$GITHUB_STEP_SUMMARY"

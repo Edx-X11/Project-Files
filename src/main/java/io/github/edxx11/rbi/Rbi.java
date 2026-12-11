@@ -7,12 +7,17 @@ import io.github.edxx11.rbi.cli.CrateCommand;
 import io.github.edxx11.rbi.cli.SeedCommand;
 import io.github.edxx11.rbi.cli.ServeCommand;
 import io.github.edxx11.rbi.cli.StatusCommand;
+import io.github.edxx11.rbi.cli.UpdateCommand;
 import io.github.edxx11.rbi.cli.UsageException;
 import io.github.edxx11.rbi.cli.VaultCommand;
+import io.github.edxx11.rbi.update.UpdateNotice;
+import io.github.edxx11.rbi.update.Updater;
+import io.github.edxx11.rbi.update.Version;
 
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -25,10 +30,11 @@ import java.util.Optional;
  */
 public final class Rbi {
 
-    public static final String VERSION = "2.0.0";
+    /** The version, from the jar's manifest (set by the build); "dev" when running from compiled classes. */
+    public static final String VERSION = Optional.ofNullable(Rbi.class.getPackage().getImplementationVersion()).orElse("dev");
 
     private static final List<Command> COMMANDS = List.of(new StatusCommand(), new ArchiveCommand(), new CrateCommand(),
-            new SeedCommand(), new VaultCommand(), new ServeCommand());
+            new SeedCommand(), new VaultCommand(), new ServeCommand(), new UpdateCommand());
 
     private Rbi() {
     }
@@ -36,7 +42,10 @@ public final class Rbi {
     public static void main(String[] args) {
         PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
         PrintStream err = new PrintStream(System.err, true, StandardCharsets.UTF_8);
-        System.exit(run(Arrays.asList(args), out, err, Console.colourByDefault()));
+        boolean colour = Console.colourByDefault();
+        int code = run(Arrays.asList(args), out, err, colour);
+        updateNotice(args, new Console(out, err, colour && !Arrays.asList(args).contains("--no-color")));
+        System.exit(code);
     }
 
     /** Runs a command line and returns the exit code (separate from {@link #main} so it can be tested). */
@@ -88,6 +97,20 @@ public final class Rbi {
         } catch (Exception e) {
             c.error("Something went wrong: " + e);
             return 1;
+        }
+    }
+
+    /** Mentions a newer release (from yesterday's check) and refreshes that check in the background. */
+    private static void updateNotice(String[] args, Console c) {
+        try {
+            Version current = Version.parse(VERSION);
+            if (!UpdateNotice.allowed(System.getenv(), current) || System.console() == null) return;
+            if (args.length > 0 && (args[0].equals("update") || args[0].equals("serve"))) return;
+            UpdateNotice notice = new UpdateNotice(UpdateNotice.defaultCache(), current);
+            notice.pending().ifPresent(v -> c.err().println(c.dim("A new rbi is out: " + v + " (you have " + current + "). Get it with: rbi update")));
+            if (notice.due(Instant.now())) notice.refreshInBackground(Updater.github(VERSION)).join(400);
+        } catch (Exception ignored) {
+            // the notice is a courtesy; it must never break a command
         }
     }
 

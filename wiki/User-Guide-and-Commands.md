@@ -151,6 +151,14 @@ A crate is an ordinary zip plus `rbi-crate.json`: each file's path, size, SHA-25
 files that don't match the manifest ("counterfeit"), files that aren't listed, and paths that try to leave the
 target folder. Limits: 2 GB per file, 100,000 files.
 
+## `rbi update`
+
+| Command | What it does |
+|---|---|
+| `rbi update` | Installs the newest release over the running jar, after checking its SHA-256 and that it really is rbi. The old jar is kept as `rbi.jar.old`. |
+| `rbi update --check` | Only says whether there's a newer release. |
+| `rbi update --jar PATH` | Updates a different `rbi.jar`. |
+
 ## `rbi status` and `rbi serve`
 
 `rbi status` prints the quarterly memo: files, lines and size; holdings in BaaBucks by branch (world),

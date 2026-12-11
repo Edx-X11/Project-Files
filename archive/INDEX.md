@@ -2,37 +2,41 @@
 
 _Made by `rbi archive report`. Re-run it after changing files; don't edit this file by hand._
 
-182 files · 21,473 lines · 1.5 MB
+202 files · 23,008 lines · 1.7 MB
 
 ## By language
 
 | Language | Files | Lines | Size |
 | --- | ---: | ---: | ---: |
-| Java | 80 | 8,738 | 376 KB |
+| Java | 86 | 9,336 | 401 KB |
 | JSON | 24 | 3,000 | 72 KB |
-| Markdown | 13 | 1,753 | 105 KB |
-| CSS | 10 | 310 | 4.8 KB |
+| Markdown | 13 | 1,613 | 87 KB |
+| CSS | 11 | 574 | 19 KB |
+| Python | 8 | 969 | 44 KB |
 | C | 7 | 751 | 21 KB |
 | HTML | 7 | 275 | 8.7 KB |
-| Python | 7 | 670 | 29 KB |
 | C++ | 6 | 568 | 18 KB |
 | Image | 5 | – | 704 KB |
 | BASIC | 4 | 119 | 3.8 KB |
+| YAML | 4 | 254 | 8.2 KB |
+| JavaScript | 3 | 137 | 4.3 KB |
+| Other (.woff) | 3 | – | 127 KB |
+| Text | 3 | 188 | 8.7 KB |
 | Assembly | 2 | 155 | 4.4 KB |
-| JavaScript | 2 | 94 | 2.7 KB |
 | Lua | 2 | 212 | 7.7 KB |
-| YAML | 2 | 91 | 2.9 KB |
-| Maven | 1 | 120 | 4.2 KB |
+| No extension | 2 | 144 | 3.9 KB |
+| Maven | 1 | 127 | 4.6 KB |
 | Minecraft pack metadata | 1 | 33 | 544 B |
 | Nix | 1 | 7 | 98 B |
-| No extension | 1 | 130 | 3.4 KB |
+| Other (.cmd) | 1 | 9 | 426 B |
 | Other (.csv) | 1 | 4,309 | 144 KB |
-| Other (.gitignore) | 1 | 81 | 1.1 KB |
+| Other (.gitignore) | 1 | 84 | 1.1 KB |
 | Other (.mcfunction) | 1 | 1 | 226 B |
 | Other (.replit) | 1 | 21 | 671 B |
+| PowerShell | 1 | 42 | 2.2 KB |
 | Rust | 1 | 28 | 948 B |
 | Rust (Cargo manifest) | 1 | 6 | 84 B |
-| Text | 1 | 1 | 36 B |
+| Shell | 1 | 46 | 1.8 KB |
 
 ## Files
 
@@ -40,25 +44,27 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 
 | File | Type | Lines | Size | Branch | Owner |
 | --- | --- | ---: | ---: | --- | --- |
-| [.gitignore](.gitignore) | Other (.gitignore) | 81 | 1.1 KB | Head office |  |
+| [.gitignore](.gitignore) | Other (.gitignore) | 84 | 1.1 KB | Head office |  |
 | [.replit](.replit) | Other (.replit) | 21 | 671 B | Head office |  |
 | [LICENSE.md](LICENSE.md) | Markdown | 21 | 1.0 KB | Head office |  |
-| [README.md](README.md) | Markdown | 285 | 15 KB | Head office |  |
-| [pom.xml](pom.xml) | Maven | 120 | 4.2 KB | Head office |  |
+| [README.md](README.md) | Markdown | 299 | 16 KB | Head office |  |
+| [pom.xml](pom.xml) | Maven | 127 | 4.6 KB | Head office |  |
 | [replit.nix](replit.nix) | Nix | 7 | 98 B | Head office |  |
 
 ### .github/workflows
 
 | File | Type | Lines | Size | Branch | Owner |
 | --- | --- | ---: | ---: | --- | --- |
-| [ci.yml](.github/workflows/ci.yml) | YAML | 60 | 1.9 KB | Head office |  |
+| [ci.yml](.github/workflows/ci.yml) | YAML | 54 | 2.0 KB | Head office |  |
+| [pages.yml](.github/workflows/pages.yml) | YAML | 81 | 2.2 KB | Head office |  |
+| [release.yml](.github/workflows/release.yml) | YAML | 88 | 3.1 KB | Head office |  |
 | [wiki.yml](.github/workflows/wiki.yml) | YAML | 31 | 965 B | Head office |  |
 
 ### archive
 
 | File | Type | Lines | Size | Branch | Owner |
 | --- | --- | ---: | ---: | --- | --- |
-| [INDEX.md](archive/INDEX.md) | Markdown | 662 | 49 KB | Head office |  |
+| [INDEX.md](archive/INDEX.md) | Markdown | 474 | 28 KB | Head office |  |
 | [README.md](archive/README.md) | Markdown | 60 | 3.9 KB | Head office | RedBaa |
 
 ### archive/assembly
@@ -225,6 +231,15 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | [moss_boulder.json](datapacks/rbi-marshintine-seasons/data/rbi/worldgen/placed_feature/moss_boulder.json) | JSON | 19 | 310 B | Marshintine | RedBaa |
 | [rainforest_ferns.json](datapacks/rbi-marshintine-seasons/data/rbi/worldgen/placed_feature/rainforest_ferns.json) | JSON | 51 | 943 B | Marshintine | RedBaa |
 
+### dist
+
+| File | Type | Lines | Size | Branch | Owner |
+| --- | --- | ---: | ---: | --- | --- |
+| [install.ps1](dist/install.ps1) | PowerShell | 42 | 2.2 KB | Head office |  |
+| [install.sh](dist/install.sh) | Shell | 46 | 1.8 KB | Head office |  |
+| [rbi](dist/rbi) | No extension | 14 | 495 B | Head office |  |
+| [rbi.cmd](dist/rbi.cmd) | Other (.cmd) | 9 | 426 B | Head office |  |
+
 ### docs/brand
 
 | File | Type | Lines | Size | Branch | Owner |
@@ -234,11 +249,34 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | [rbi-cast.jpg](docs/brand/rbi-cast.jpg) | Image | binary | 111 KB | Head office | RedBaa |
 | [rbi-logo.png](docs/brand/rbi-logo.png) | Image | binary | 142 KB | Head office | RedBaa |
 
+### site
+
+| File | Type | Lines | Size | Branch | Owner |
+| --- | --- | ---: | ---: | --- | --- |
+| [build.py](site/build.py) | Python | 299 | 15 KB | Head office |  |
+
+### site/static
+
+| File | Type | Lines | Size | Branch | Owner |
+| --- | --- | ---: | ---: | --- | --- |
+| [rbi.css](site/static/rbi.css) | CSS | 264 | 14 KB | Head office |  |
+| [rbi.js](site/static/rbi.js) | JavaScript | 43 | 1.5 KB | Head office |  |
+
+### site/static/fonts
+
+| File | Type | Lines | Size | Branch | Owner |
+| --- | --- | ---: | ---: | --- | --- |
+| [Anton-OFL.txt](site/static/fonts/Anton-OFL.txt) | Text | 93 | 4.4 KB | Head office |  |
+| [Anton.woff](site/static/fonts/Anton.woff) | Other (.woff) | binary | 26 KB | Head office |  |
+| [Bitter-Italic.woff](site/static/fonts/Bitter-Italic.woff) | Other (.woff) | binary | 50 KB | Head office |  |
+| [Bitter-OFL.txt](site/static/fonts/Bitter-OFL.txt) | Text | 94 | 4.3 KB | Head office |  |
+| [Bitter.woff](site/static/fonts/Bitter.woff) | Other (.woff) | binary | 51 KB | Head office |  |
+
 ### src/main/java/io/github/edxx11/rbi
 
 | File | Type | Lines | Size | Branch | Owner |
 | --- | --- | ---: | ---: | --- | --- |
-| [Rbi.java](src/main/java/io/github/edxx11/rbi/Rbi.java) | Java | 113 | 4.7 KB | Head office | RedBaa |
+| [Rbi.java](src/main/java/io/github/edxx11/rbi/Rbi.java) | Java | 136 | 6.2 KB | Head office | RedBaa |
 
 ### src/main/java/io/github/edxx11/rbi/archive
 
@@ -267,12 +305,13 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | [Args.java](src/main/java/io/github/edxx11/rbi/cli/Args.java) | Java | 176 | 6.7 KB | Head office | RedBaa |
 | [Banner.java](src/main/java/io/github/edxx11/rbi/cli/Banner.java) | Java | 13 | 482 B | Head office | RedBaa |
 | [Command.java](src/main/java/io/github/edxx11/rbi/cli/Command.java) | Java | 36 | 1.1 KB | Head office | RedBaa |
-| [Console.java](src/main/java/io/github/edxx11/rbi/cli/Console.java) | Java | 105 | 3.2 KB | Head office | RedBaa |
+| [Console.java](src/main/java/io/github/edxx11/rbi/cli/Console.java) | Java | 109 | 3.3 KB | Head office | RedBaa |
 | [CrateCommand.java](src/main/java/io/github/edxx11/rbi/cli/CrateCommand.java) | Java | 112 | 5.7 KB | Head office | RedBaa |
 | [SeedCommand.java](src/main/java/io/github/edxx11/rbi/cli/SeedCommand.java) | Java | 412 | 21 KB | Head office | RedBaa |
 | [ServeCommand.java](src/main/java/io/github/edxx11/rbi/cli/ServeCommand.java) | Java | 57 | 2.0 KB | Head office | RedBaa |
 | [StatusCommand.java](src/main/java/io/github/edxx11/rbi/cli/StatusCommand.java) | Java | 72 | 2.9 KB | Head office | RedBaa |
 | [Table.java](src/main/java/io/github/edxx11/rbi/cli/Table.java) | Java | 98 | 3.6 KB | Head office | RedBaa |
+| [UpdateCommand.java](src/main/java/io/github/edxx11/rbi/cli/UpdateCommand.java) | Java | 81 | 3.5 KB | Head office |  |
 | [UsageException.java](src/main/java/io/github/edxx11/rbi/cli/UsageException.java) | Java | 10 | 329 B | Head office | RedBaa |
 | [VaultCommand.java](src/main/java/io/github/edxx11/rbi/cli/VaultCommand.java) | Java | 157 | 7.5 KB | Head office | RedBaa |
 
@@ -352,6 +391,15 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | [StructureLocator.java](src/main/java/io/github/edxx11/rbi/structure/StructureLocator.java) | Java | 113 | 4.5 KB | Head office | RedBaa |
 | [StructurePlacement.java](src/main/java/io/github/edxx11/rbi/structure/StructurePlacement.java) | Java | 77 | 3.5 KB | Head office | RedBaa |
 | [StructureType.java](src/main/java/io/github/edxx11/rbi/structure/StructureType.java) | Java | 137 | 6.3 KB | Head office | RedBaa |
+
+### src/main/java/io/github/edxx11/rbi/update
+
+| File | Type | Lines | Size | Branch | Owner |
+| --- | --- | ---: | ---: | --- | --- |
+| [Release.java](src/main/java/io/github/edxx11/rbi/update/Release.java) | Java | 8 | 264 B | Head office |  |
+| [UpdateNotice.java](src/main/java/io/github/edxx11/rbi/update/UpdateNotice.java) | Java | 94 | 3.3 KB | Head office |  |
+| [Updater.java](src/main/java/io/github/edxx11/rbi/update/Updater.java) | Java | 183 | 8.3 KB | Head office |  |
+| [Version.java](src/main/java/io/github/edxx11/rbi/update/Version.java) | Java | 50 | 1.7 KB | Head office |  |
 
 ### src/main/java/io/github/edxx11/rbi/util
 
@@ -434,6 +482,12 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | [StructureLocatorTest.java](src/test/java/io/github/edxx11/rbi/structure/StructureLocatorTest.java) | Java | 87 | 3.7 KB | Head office | RedBaa |
 | [StructurePlacementTest.java](src/test/java/io/github/edxx11/rbi/structure/StructurePlacementTest.java) | Java | 125 | 5.0 KB | Head office | RedBaa |
 
+### src/test/java/io/github/edxx11/rbi/update
+
+| File | Type | Lines | Size | Branch | Owner |
+| --- | --- | ---: | ---: | --- | --- |
+| [UpdaterTest.java](src/test/java/io/github/edxx11/rbi/update/UpdaterTest.java) | Java | 155 | 6.5 KB | Head office |  |
+
 ### src/test/java/io/github/edxx11/rbi/util
 
 | File | Type | Lines | Size | Branch | Owner |
@@ -466,9 +520,9 @@ _Made by `rbi archive report`. Re-run it after changing files; don't edit this f
 | File | Type | Lines | Size | Branch | Owner |
 | --- | --- | ---: | ---: | --- | --- |
 | [Architecture-and-Data-Model.md](wiki/Architecture-and-Data-Model.md) | Markdown | 163 | 7.7 KB | Head office | GreenBaa |
-| [Future-Roadmap-and-Contributing.md](wiki/Future-Roadmap-and-Contributing.md) | Markdown | 60 | 3.2 KB | Head office | GreenBaa |
-| [Getting-Started.md](wiki/Getting-Started.md) | Markdown | 98 | 3.2 KB | Head office | GreenBaa |
+| [Future-Roadmap-and-Contributing.md](wiki/Future-Roadmap-and-Contributing.md) | Markdown | 69 | 3.7 KB | Head office | GreenBaa |
+| [Getting-Started.md](wiki/Getting-Started.md) | Markdown | 115 | 4.1 KB | Head office | GreenBaa |
 | [Home.md](wiki/Home.md) | Markdown | 49 | 2.6 KB | Head office | GreenBaa |
 | [Lore-and-Multiverse-Integration.md](wiki/Lore-and-Multiverse-Integration.md) | Markdown | 100 | 5.4 KB | Head office | GreenBaa |
-| [User-Guide-and-Commands.md](wiki/User-Guide-and-Commands.md) | Markdown | 162 | 9.1 KB | Head office | GreenBaa |
+| [User-Guide-and-Commands.md](wiki/User-Guide-and-Commands.md) | Markdown | 170 | 9.5 KB | Head office | GreenBaa |
 | [_Sidebar.md](wiki/_Sidebar.md) | Markdown | 10 | 311 B | Head office | GreenBaa |

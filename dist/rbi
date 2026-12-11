@@ -1,0 +1,14 @@
+#!/bin/sh
+# RBI Archive launcher (macOS, Linux, Replit). Finishes a waiting update, then runs rbi.jar.
+# Put this file and rbi.jar in the same folder, and that folder on your PATH.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+JAR="$DIR/rbi.jar"
+if [ -f "$JAR.next" ]; then
+  mv -f "$JAR.next" "$JAR"
+fi
+if ! command -v java >/dev/null 2>&1; then
+  echo "rbi needs Java 21 or newer: https://adoptium.net/" >&2
+  exit 1
+fi
+# shellcheck disable=SC2086
+exec java $RBI_JAVA_OPTS -jar "$JAR" "$@"

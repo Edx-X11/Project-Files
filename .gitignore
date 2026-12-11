@@ -79,3 +79,6 @@ seed-vault.json.bak
 *.key
 server.properties
 usercache.json
+
+# Website build output (site/build.py)
+_site/

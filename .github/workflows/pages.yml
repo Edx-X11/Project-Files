@@ -1,0 +1,81 @@
+name: Pages
+
+# Builds the website from wiki/, the brand art and live output of rbi itself (the survey map and the
+# status memo), then deploys it to GitHub Pages. Runs after every release, so the download line on the
+# site always names the newest version.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'wiki/**'
+      - 'docs/brand/**'
+      - 'dist/install.*'
+      - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build rbi
+        run: mvn -B -ntp -q -DskipTests package
+
+      - name: Run rbi for the live parts of the page
+        run: |
+          java -jar target/rbi.jar --no-color seed map Marshintine --radius 700 --out /tmp/marshintine.svg
+          java -jar target/rbi.jar --no-color archive scan > /dev/null
+          java -jar target/rbi.jar --no-color status > /tmp/status.txt
+
+      - name: Look up the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${GITHUB_REPOSITORY}/releases/latest" > /tmp/release.json || echo '{}' > /tmp/release.json
+
+      - name: Build the site
+        run: |
+          pip install --quiet markdown==3.7
+          python site/build.py --map /tmp/marshintine.svg --status /tmp/status.txt --release /tmp/release.json --out _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

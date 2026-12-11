@@ -14,12 +14,28 @@ RBI Archive needs a Java 21 (or newer) runtime. Any build works: Eclipse Temurin
 Check with `java -version`. To build from source you also need Maven (`winget install Apache.Maven`,
 `brew install maven`, `sudo pacman -S maven`).
 
-## 2. Get the tool
+## 2. Install rbi
 
-**Option A, the release jar** (no Maven needed): download `rbi.jar` from the
-[latest release](https://github.com/Edx-X11/Project-Files/releases) and put it somewhere like `~/tools/`.
+**The installer** (recommended): it downloads the latest `rbi.jar`, checks its SHA-256, and adds an `rbi` command.
 
-**Option B, build it**:
+```bash
+# macOS and Linux: installs into ~/.rbi/bin
+curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh
+```
+
+```powershell
+# Windows: installs into %LOCALAPPDATA%\RBI\bin and adds it to your PATH
+irm https://edx-x11.github.io/Project-Files/install.ps1 | iex
+```
+
+Both scripts are short: read them first if you like
+([install.sh](https://github.com/Edx-X11/Project-Files/blob/main/dist/install.sh),
+[install.ps1](https://github.com/Edx-X11/Project-Files/blob/main/dist/install.ps1)).
+
+**By hand**: download `rbi.jar` from the [latest release](https://github.com/Edx-X11/Project-Files/releases/latest)
+and run `java -jar rbi.jar help`.
+
+**From source**:
 
 ```bash
 git clone https://github.com/Edx-X11/Project-Files.git
@@ -27,19 +43,20 @@ cd Project-Files
 mvn -B package          # compiles, runs the tests, writes target/rbi.jar
 ```
 
-## 3. Make `rbi` a command (optional)
+## 3. Keeping it up to date
 
 ```bash
-# bash / zsh: add to ~/.bashrc or ~/.zshrc
-alias rbi='java -jar ~/tools/rbi.jar'
+rbi update            # install the newest release (checks the SHA-256 first)
+rbi update --check    # only say whether there is one
 ```
 
-```powershell
-# PowerShell: add to $PROFILE
-function rbi { java -jar "$HOME\tools\rbi.jar" @args }
-```
+Once a day `rbi` asks GitHub, in the background, whether there's a newer release, and mentions it after a
+command. It never installs anything by itself. Turn the check off with `RBI_NO_UPDATE_CHECK=1`.
 
-The rest of the wiki writes `rbi`; use `java -jar rbi.jar` if you skipped this step.
+On Windows the running jar is locked, so the new one waits as `rbi.jar.next` and the `rbi` command swaps it in
+the next time you run it.
+
+The rest of this wiki writes `rbi`. Without the installer, use `java -jar rbi.jar` instead.
 
 ## 4. Your first archive
 

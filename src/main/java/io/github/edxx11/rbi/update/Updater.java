@@ -32,7 +32,7 @@ import java.util.zip.ZipFile;
  */
 public final class Updater {
 
-    public static final String REPO = "Edx-X11/Project-Files";
+    public static final String REPO = "Edx-X11/rbi";
     public static final URI GITHUB_API = URI.create("https://api.github.com/");
     /** The updated jar must contain this, so a wrong file can never replace rbi. */
     static final String MAIN_CLASS_ENTRY = "io/github/edxx11/rbi/Rbi.class";

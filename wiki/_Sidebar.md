@@ -7,4 +7,4 @@
 - [[Lore and Multiverse Integration]]
 - [[Future Roadmap and Contributing]]
 
-[Repository](https://github.com/Edx-X11/Project-Files) · [Releases](https://github.com/Edx-X11/Project-Files/releases)
+[Repository](https://github.com/Edx-X11/rbi) · [Releases](https://github.com/Edx-X11/rbi/releases)

@@ -12,7 +12,7 @@
 
   <name>RBI Corporate Archive</name>
   <description>RBIndustries Corporate Archive: a project file database (index, filing by world/owner/department, search, dedupe, snapshots, verified crates, web dashboard) with Minecraft seed tools.</description>
-  <url>https://github.com/Edx-X11/Project-Files</url>
+  <url>https://github.com/Edx-X11/rbi</url>
 
   <licenses>
     <license>

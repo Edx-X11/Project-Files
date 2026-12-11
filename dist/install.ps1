@@ -1,5 +1,5 @@
 # RBI Archive installer for Windows (PowerShell 5.1+).
-#   irm https://edx-x11.github.io/Project-Files/install.ps1 | iex
+#   irm https://edx-x11.github.io/rbi/install.ps1 | iex
 # Installs the latest rbi.jar and the rbi.cmd launcher into %LOCALAPPDATA%\RBI\bin, checking every download
 # against the release's SHA256SUMS, adds that folder to your user PATH, and registers the .rbicrate file type
 # for your account (crate icon; double-click shows what's inside and asks before unpacking). No admin needed.
@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$repo = 'Edx-X11/Project-Files'
+$repo = 'Edx-X11/rbi'
 $dest = if ($env:RBI_INSTALL) { $env:RBI_INSTALL } else { Join-Path $env:LOCALAPPDATA 'RBI\bin' }
 $base = if ($env:RBI_DOWNLOAD_BASE) { $env:RBI_DOWNLOAD_BASE } else { "https://github.com/$repo/releases/latest/download" }
 

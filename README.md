@@ -9,11 +9,11 @@
 *Manufacturer of anything and everything.*
 
 [![Java 21](https://img.shields.io/badge/Java-21-E0A458?style=for-the-badge&labelColor=241A17)](https://adoptium.net/)
-[![Build](https://img.shields.io/github/actions/workflow/status/Edx-X11/Project-Files/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=241A17&color=4FA3A8)](https://github.com/Edx-X11/Project-Files/actions/workflows/ci.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/Edx-X11/rbi/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=241A17&color=4FA3A8)](https://github.com/Edx-X11/rbi/actions/workflows/ci.yml)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-4FA3A8?style=for-the-badge&labelColor=241A17)](pom.xml)
 [![Licence](https://img.shields.io/badge/licence-MIT-C8414B?style=for-the-badge&labelColor=241A17)](LICENSE.md)
-[![Latest release](https://img.shields.io/github/v/release/Edx-X11/Project-Files?style=for-the-badge&labelColor=241A17&color=E0A458&label=latest)](https://github.com/Edx-X11/Project-Files/releases/latest)
-[![Website](https://img.shields.io/badge/website-edx--x11.github.io-F3E6D3?style=for-the-badge&labelColor=241A17)](https://edx-x11.github.io/Project-Files/)
+[![Latest release](https://img.shields.io/github/v/release/Edx-X11/rbi?style=for-the-badge&labelColor=241A17&color=E0A458&label=latest)](https://github.com/Edx-X11/rbi/releases/latest)
+[![Website](https://img.shields.io/badge/website-edx--x11.github.io-F3E6D3?style=for-the-badge&labelColor=241A17)](https://edx-x11.github.io/rbi/)
 
 <sub>Est. Edinburgh · Headquartered in Marshintine · Founded by RedBaa &amp; BlueBaa</sub>
 
@@ -62,12 +62,12 @@ You need **Java 21** or newer ([Temurin](https://adoptium.net/) is a good choice
 
 ```bash
 # macOS and Linux
-curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh
+curl -fsSL https://edx-x11.github.io/rbi/install.sh | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://edx-x11.github.io/Project-Files/install.ps1 | iex
+irm https://edx-x11.github.io/rbi/install.ps1 | iex
 ```
 
 The installers download the latest `rbi.jar`, check its SHA-256 and put an `rbi` command on your PATH. Then:
@@ -79,7 +79,7 @@ rbi baafetch            # this machine's details, beside a Baa
 rbi update              # install a newer release when there is one
 ```
 
-Prefer to do it by hand? Download [`rbi.jar`](https://github.com/Edx-X11/Project-Files/releases/latest/download/rbi.jar)
+Prefer to do it by hand? Download [`rbi.jar`](https://github.com/Edx-X11/rbi/releases/latest/download/rbi.jar)
 and run `java -jar rbi.jar help`. To build from source: `mvn -B package` makes `target/rbi.jar`.
 
 ### Updates
@@ -88,6 +88,10 @@ Every change to the tool on `main` is built, tested and published as a release a
 its checksum, the launchers and the data pack attached. `rbi` checks once a day (in the background, never
 in CI) and mentions a newer version after a command; `rbi update` downloads it, verifies the SHA-256 and swaps
 it in. Nothing installs itself. Set `RBI_NO_UPDATE_CHECK=1` to turn the daily check off.
+
+This repository used to be called **Project-Files**. GitHub forwards the old repository links, and `rbi update`
+follows them, but the old website address (`edx-x11.github.io/Project-Files`) no longer works: use the
+install lines above.
 
 ## A tour of the departments
 
@@ -138,7 +142,7 @@ rbi vault add Marshintine --name "HQ" --tag farm,hq
 
 Structure positions are *attempts*: the game still checks the biome there. The placement code is
 verified against an independent reference implementation for every structure type (see
-[Architecture](https://github.com/Edx-X11/Project-Files/wiki/Architecture-and-Data-Model)).
+[Architecture](https://github.com/Edx-X11/rbi/wiki/Architecture-and-Data-Model)).
 Minecraft 26.1+ keeps the seed in `data/minecraft/world_gen_settings.dat`, not `level.dat`; `rbi seed world`
 reads both.
 
@@ -233,7 +237,7 @@ Every file can belong to a **world** (a branch office), an **owner** (a Baa) and
 | `hq` | everything else | | | |
 
 Departments: `rnd`, `surveying`, `baaboost`, `web`, `infra`, `qa`, `import-export`, `archive`.
-The [lore page](https://github.com/Edx-X11/Project-Files/wiki/Lore-and-Multiverse-Integration) explains
+The [lore page](https://github.com/Edx-X11/rbi/wiki/Lore-and-Multiverse-Integration) explains
 who everyone is and how the in-universe names map to real features.
 
 <div align="center"><img src="docs/brand/rbi-cast.jpg" alt="The Complete Baa Multiverse cast lineup" width="640"></div>
@@ -241,7 +245,7 @@ who everyone is and how the in-universe names map to real features.
 ## Project layout
 
 ```text
-Project-Files/
+rbi/
 ├── src/main/java/io/github/edxx11/rbi/
 │   ├── Rbi.java              entry point and command router
 │   ├── cli/                  commands, argument parsing, tables, colours
@@ -273,7 +277,7 @@ mvn -B -q exec:java -Dexec.args="seed info Marshintine"   # run without building
 
 CI builds on every push and pull request, smoke-tests the jar, checks the data pack and builds the website.
 Merging to `main` then does the rest: **Release** publishes `v<series>.<build>` (the series, like `2.1`, is
-`<revision>` in `pom.xml`) and **Pages** rebuilds [the website](https://edx-x11.github.io/Project-Files/).
+`<revision>` in `pom.xml`) and **Pages** rebuilds [the website](https://edx-x11.github.io/rbi/).
 
 **Replit**: import the repository and press **Run**. It builds the jar and prints the status report; then
 use the Shell tab (`java -jar target/rbi.jar help`). The dashboard only listens on 127.0.0.1, so it isn't
@@ -289,10 +293,10 @@ exposed on Replit's public URL.
   compared against a separate Python implementation on thousands of values.
 - **Locale-proof output.** Numbers and reports are formatted the same on every machine.
 
-More in the wiki: [Getting Started](https://github.com/Edx-X11/Project-Files/wiki/Getting-Started) ·
-[User Guide](https://github.com/Edx-X11/Project-Files/wiki/User-Guide-and-Commands) ·
-[Architecture](https://github.com/Edx-X11/Project-Files/wiki/Architecture-and-Data-Model) ·
-[Roadmap](https://github.com/Edx-X11/Project-Files/wiki/Future-Roadmap-and-Contributing).
+More in the wiki: [Getting Started](https://github.com/Edx-X11/rbi/wiki/Getting-Started) ·
+[User Guide](https://github.com/Edx-X11/rbi/wiki/User-Guide-and-Commands) ·
+[Architecture](https://github.com/Edx-X11/rbi/wiki/Architecture-and-Data-Model) ·
+[Roadmap](https://github.com/Edx-X11/rbi/wiki/Future-Roadmap-and-Contributing).
 
 ## Roadmap
 
@@ -310,7 +314,7 @@ More in the wiki: [Getting Started](https://github.com/Edx-X11/Project-Files/wik
 
 Issues and pull requests are welcome. Please run `mvn -B verify` before opening a PR, keep the tool free of
 runtime dependencies, and add a test for any bug you fix. New lore is welcome too, as long as the CEO approves.
-See [Future Roadmap and Contributing](https://github.com/Edx-X11/Project-Files/wiki/Future-Roadmap-and-Contributing).
+See [Future Roadmap and Contributing](https://github.com/Edx-X11/rbi/wiki/Future-Roadmap-and-Contributing).
 
 ## Licence and credits
 

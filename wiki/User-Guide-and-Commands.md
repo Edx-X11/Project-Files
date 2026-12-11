@@ -1,0 +1,162 @@
+# User Guide and Commands
+
+Every command prints its own help: `rbi help <command>`. Options can go before or after positional arguments.
+
+**Shared options**
+
+| Option | Meaning |
+|---|---|
+| `--root DIR` | The archive to use (default: the archive this folder is inside, or this folder) |
+| `--format text\|csv\|json\|md` | Output format for lists and tables (CSV cells that start with `=`, `+`, `-` or `@` are escaped so spreadsheets don't run them) |
+| `--out FILE` | Write to a file instead of the screen |
+| `--color` / `--no-color` | Force colours on or off (`NO_COLOR=1` works too) |
+
+**Exit codes**: `0` done, `1` something failed (unreadable file, bad crate), `2` the command line was wrong,
+`130` interrupted.
+
+---
+
+## `rbi archive`: the Corporate Archive
+
+| Subcommand | What it does |
+|---|---|
+| `scan [--dry-run]` | Index the folder. New files are filed by guess; moved files (same SHA-256) keep their filing; you get a list of added / changed / removed / moved. |
+| `list [filters]` | Every file, with world, owner, department and size. |
+| `show <path>` | One file's full record. |
+| `file <path or glob> [--world W] [--owner BAA] [--dept D] [--tag a,b] [--untag a] [--notes TEXT]` | File things by hand. Hand-filing is never overwritten by later scans. |
+| `search <words> [--content] [filters]` | Search names, notes, tags and filing; `--content` also searches inside text files (up to 5 MB each) and shows up to 5 matching lines. |
+| `dupes` | Identical files, grouped, with the space they waste. |
+| `report [--out INDEX.md] [--format md\|json] [--title TEXT]` | A catalogue by language, world, department and owner. |
+| `snapshot <name> [--note TEXT]` | Copy every file into `.rbi/objects` (each distinct file stored once). |
+| `snapshots` | List snapshots. |
+| `diff <snapshot> [<other>]` | What changed since a snapshot, or between two. |
+| `restore <snapshot> --to DIR [--overwrite]` | Restore into an empty folder (or overwrite with `--overwrite`). Every file's hash is checked; paths that would leave the folder are refused. |
+| `udon [glob] [--problems]` | UdonSharp and editor-tool checks (below). |
+| `textures [glob] [--problems]` | Texture-set checks (below). |
+| `meshes [glob] [--problems]` | OBJ mesh checks (below). |
+| `unity` | Unity `.meta` GUID checks (below). |
+
+**Filters**: `--world W --owner BAA --dept D --lang TYPE --tag T --limit N`.
+
+**Globs**: `*` matches within a folder, `**` across folders: `"Assets/**/*.cs"`. Quote them so your shell
+doesn't expand them first.
+
+### Examples
+
+```bash
+rbi archive file "archive/minecraft-datapack/**" --world marshintine --dept surveying --tag datapack
+rbi archive file README.md --notes "Rewrite after the RBI rebrand"
+rbi archive search "TODO" --content --world harborlight
+rbi archive list --owner redbaa --format csv --out redbaa.csv
+rbi archive snapshot before-udon-fixes
+# ... edit things ...
+rbi archive diff before-udon-fixes
+```
+
+## World-building inspection (VRChat / Unity)
+
+These read files only; they never change your project.
+
+### `rbi archive udon`
+
+For each UdonSharp behaviour: its sync mode, the number of `[UdonSynced]` fields, and warnings. For each
+editor tool (`[MenuItem]` scripts): its menu paths and warnings.
+
+| Warning | Why it matters | Usual fix |
+|---|---|---|
+| *any player can call these on everyone with SendCustomNetworkEvent* | Public, parameterless methods without a leading `_` are network events in Udon. A modified client can fire them on every player. | Rename local-only methods to `_Name`, or start them with `if (NetworkCalling.InNetworkCall) return;` |
+| *network events (sent with SendCustomNetworkEvent here...)* | Shown for information: these are meant to be network events, so any player can also trigger them. Keep them harmless or rate-limited. | |
+| *synced state is written when IsMaster* | The master isn't always the owner; non-owner writes are silently reverted. | Check `Networking.IsOwner(gameObject)`, take ownership first. |
+| *List<, try/catch, lambda...* | Udon can't compile these. | Arrays, `DataList`, early returns, named methods. |
+| *sets X, but Y has no field by that name* | `SerializedObject.FindProperty`, `GetField` and similar calls with a misspelt or renamed field do nothing, without an error. | Use the field's real name (or `nameof`). |
+| *needs X, which isn't among the scanned scripts* | The tool looks up or calls a script that isn't in the project (deleted, renamed, or never added). | Add the script or delete the tool. |
+| *adds UdonBehaviour by hand* | The program asset and proxy can end up mismatched. | `UdonSharpEditorUtility.AddUdonSharpComponent<T>()` |
+| *an empty catch { } hides errors* | Failures disappear. | Log the exception. |
+
+### `rbi archive textures`
+
+Groups `Name_Albedo.png`, `Name_Normal.png`, `Name_Roughness.png` (and many other suffixes) into sets and checks
+for sizes that aren't powers of two, sizes over 4096, mixed sizes within a set, and sets with no colour map.
+
+### `rbi archive meshes`
+
+For every `.obj`: triangle count, bounding box in metres, materials and UVs. Flags meshes that look exported in
+centimetres, faces that point at missing vertices, many zero-area triangles, missing UVs, UVs outside 0..1 and
+more than four materials.
+
+### `rbi archive unity`
+
+Reads `.meta` GUIDs and the references inside `.prefab`, `.unity`, `.mat`, `.asset`, `.controller` and
+other YAML assets. Reports duplicate GUIDs, `.meta` files without their asset, assets without a `.meta`, and
+references to GUIDs that aren't in the archive (which may be in a package such as the VRChat SDK).
+
+---
+
+## `rbi seed`: Marshintine Surveying
+
+| Subcommand | What it does |
+|---|---|
+| `info <seed>` | The seed's numbers (structure seed, sister seed), the nearest attempt of every structure, slime chunks nearby and the best 4x4 slime farm. |
+| `world <folder \| level.dat \| world_gen_settings.dat> [--all]` | Reads a world's seed, version, spawn and data packs. |
+| `structures <seed> [--type a,b] [--radius R] [--near X,Z] [--limit N] [--tp]` | Structure attempts near a point; `--tp` adds `/tp` commands. |
+| `slime <seed> [--radius R] [--near X,Z]` | ASCII slime-chunk map and the best 4x4 spot. |
+| `groups <seed> --type T [--size 2\|3\|4] [--radius R] [--afk 128]` | Structures close enough to share an AFK spot (double, triple and quad witch huts...). |
+| `search --require FILTER [...] [--count N \| --from A --to B \| --file seeds.txt] [--max N] [--save TAG]` | Seeds matching every filter. Uses every CPU core. |
+| `random [--count N]` | Random 64-bit seeds. |
+| `map <seed> [--out map.svg] [--radius R] [--type ...] [--no-slime] [--size PX]` | An SVG survey map. |
+| `types` | Every structure with its spacing, separation, salt and biomes. |
+
+**Version**: `--version 1.21` (default; also `1.16` to `1.20`, and `26.x`). Village spacing, ancient cities,
+trail ruins and trial chambers depend on it.
+
+**Seeds** can be numbers or text: text becomes a number the way Minecraft does it (`String.hashCode`).
+
+**Filters** for `search`:
+
+| Filter | Meaning | Example |
+|---|---|---|
+| `<structure>:<radius>[:<count>]` | at least *count* (default 1) within *radius* blocks | `village:1000:3` |
+| `!<structure>:<radius>` | none within *radius* | `!ruined_portal:300` |
+| `slime:<radius>:<count>` | at least *count* slime chunks within *radius* | `slime:64:6` |
+| `group:<structure>:<radius>:<size>[:<afk>]` | a group of *size* sharing an AFK spot | `group:swamp_hut:3000:4` |
+
+Structure names: `village`, `outpost`, `desert_pyramid`, `jungle_temple`, `swamp_hut`, `igloo`, `monument`,
+`mansion`, `ocean_ruin`, `shipwreck`, `ruined_portal`, `ancient_city`, `trail_ruins`, `trial_chambers`,
+`buried_treasure` (aliases like `witch_hut` and `pyramid` work too).
+
+> **Attempts, not guarantees.** The positions are where the game *tries* to place a structure; it appears only
+> if the biome there allows it. Data packs that change structure sets (some "better structures" packs do)
+> change the answers too.
+
+## `rbi vault`: the Seed Vault
+
+Kept in `~/.rbi/seed-vault.json` (or `$RBI_HOME/seed-vault.json`), shared by every archive.
+
+```bash
+rbi vault add Marshintine --name HQ --tag hq,farm --notes "Swamp hut 136 blocks from spawn"
+rbi vault list --tag farm
+rbi vault find hut
+rbi vault export --out seeds.json        # and: rbi vault import seeds.json
+```
+
+## `rbi crate`: OW2 Import/Export
+
+```bash
+rbi crate pack "Assets/**" --out harborlight.crate.zip --label "for the laptop" --world harborlight
+rbi crate peek harborlight.crate.zip
+rbi crate unpack harborlight.crate.zip --to ../elsewhere
+```
+
+A crate is an ordinary zip plus `rbi-crate.json`: each file's path, size, SHA-256 and filing. Unpacking refuses
+files that don't match the manifest ("counterfeit"), files that aren't listed, and paths that try to leave the
+target folder. Limits: 2 GB per file, 100,000 files.
+
+## `rbi status` and `rbi serve`
+
+`rbi status` prints the quarterly memo: files, lines and size; holdings in BaaBucks by branch (world),
+department and Baa; unclaimed files; duplicates.
+
+`rbi serve [--port 8080] [--host 127.0.0.1]` serves the same data as a dashboard: Status, Files (with search
+inside files), Duplicates and Survey (seed maps). It only answers GET and HEAD, sends a strict
+Content-Security-Policy, and listens on your computer only unless you pass another `--host`, which shares it
+with your whole network.

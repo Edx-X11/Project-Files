@@ -1,8 +1,7 @@
 { pkgs }: {
-    deps = [
-        pkgs.graalvm17-ce
-        pkgs.maven
-        pkgs.replitPackages.jdt-language-server
-        pkgs.replitPackages.java-debug
-    ];
+  deps = [
+    pkgs.jdk21_headless
+    pkgs.maven
+    pkgs.jdt-language-server
+  ];
 }

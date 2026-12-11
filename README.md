@@ -1,1 +1,267 @@
-# Random_Project_Files
+<div align="center">
+
+<img src="docs/brand/rbi-banner.jpg" alt="RBIndustries seal and wordmark" width="760">
+
+# RBI Archive
+
+**The RBIndustries Multiverse & Project File Database**
+
+*Manufacturer of anything and everything.*
+
+[![Java 21](https://img.shields.io/badge/Java-21-E0A458?style=for-the-badge&labelColor=241A17)](https://adoptium.net/)
+[![Build](https://img.shields.io/github/actions/workflow/status/Edx-X11/Project-Files/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=241A17&color=4FA3A8)](https://github.com/Edx-X11/Project-Files/actions/workflows/ci.yml)
+[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-4FA3A8?style=for-the-badge&labelColor=241A17)](pom.xml)
+[![Licence](https://img.shields.io/badge/licence-MIT-C8414B?style=for-the-badge&labelColor=241A17)](LICENSE.md)
+[![Wiki](https://img.shields.io/badge/read%20the-wiki-F3E6D3?style=for-the-badge&labelColor=241A17)](https://github.com/Edx-X11/Project-Files/wiki)
+
+<sub>Est. Edinburgh · Headquartered in Marshintine · Founded by RedBaa &amp; BlueBaa</sub>
+
+</div>
+
+---
+
+> **MEMO** from the RBI board (two sheep) to all employees, shareholders and anyone who wandered in
+>
+> This repository used to be a drawer of loose project files. It is now a corporate archive with a
+> filing system, a valuation department, a Minecraft surveying office, a world-building inspector and a
+> black-market shipping desk. Nothing has been thrown away. Everything has been *filed*.
+>
+> Please drink BaaBoost responsibly. Please drink water too.
+
+**What it actually is**: a single, dependency-free Java 21 command-line tool (plus an optional local web
+dashboard) for people who keep many small projects across many games:
+
+- 🗂️ **Archive** any folder of projects: index every file, tag it by **world**, **owner** and
+  **department**, search names and contents, find duplicates, take snapshots and restore them.
+- 🧭 **Survey Minecraft seeds** with Minecraft's real structure placement maths: nearest structures,
+  slime chunks, double/quad witch-hut groups, multi-condition seed search and SVG maps.
+- 🛠️ **Inspect VRChat / Unity world files**: UdonSharp network-exposure and sync checks, editor tools that
+  set fields that don't exist, texture sets, OBJ meshes and broken `.meta` GUID references.
+- 📦 **Ship files between machines** as OW2 crates: zips with a signed-off manifest of SHA-256 hashes,
+  checked on arrival.
+- 💰 **Value everything in BaaBucks**, because a status report without a currency is just a list.
+
+---
+
+## Contents
+
+- [Quick start](#quick-start)
+- [A tour of the departments](#a-tour-of-the-departments)
+- [The worlds and the cast](#the-worlds-and-the-cast)
+- [Project layout](#project-layout)
+- [Building, testing and Replit](#building-testing-and-replit)
+- [How it's built](#how-its-built)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Licence and credits](#licence-and-credits)
+
+## Quick start
+
+You need **Java 21** (Temurin, Zulu, Microsoft, any of them). Maven is only needed to build.
+
+```bash
+git clone https://github.com/Edx-X11/Project-Files.git
+cd Project-Files
+mvn -B package                         # builds target/rbi.jar and runs the tests
+java -jar target/rbi.jar archive scan  # index this folder
+java -jar target/rbi.jar status        # the quarterly status report
+```
+
+Or grab `rbi.jar` from the [latest release](https://github.com/Edx-X11/Project-Files/releases) and skip
+Maven entirely. Every command has help: `java -jar rbi.jar help archive`.
+
+Tip: make an alias so you can type `rbi` like the examples below.
+
+```bash
+alias rbi='java -jar ~/tools/rbi.jar'                       # bash / zsh
+function rbi { java -jar $HOME\tools\rbi.jar @args }       # PowerShell
+```
+
+## A tour of the departments
+
+### 🗂️ The Corporate Archive (`rbi archive`)
+
+```bash
+rbi archive scan                                   # index (again): reports added, changed, removed, moved
+rbi archive file "archive/python/**" --dept infra --owner redbaa --tag scripts
+rbi archive search beacon --content                # names, notes, tags, and inside text files
+rbi archive list --world marshintine --lang java
+rbi archive dupes                                  # identical files by SHA-256
+rbi archive snapshot before-cleanup --note "just in case"
+rbi archive diff before-cleanup                    # what changed since then
+rbi archive restore before-cleanup --to ../rescued
+rbi archive report --out archive/INDEX.md          # Markdown (or --format json) catalogue
+```
+
+The index lives in `.rbi/` next to your files. Moves are detected by content, so your hand-filing follows a
+file when you rename it. Snapshots store each distinct file once and verify every hash on restore.
+
+### 🧭 Marshintine Surveying (`rbi seed`) and the Seed Vault (`rbi vault`)
+
+```text
+$ rbi seed info Marshintine
+Marshintine Survey: seed 1077383012
+  Seed            1077383012 (from the text "Marshintine")
+  Structure seed  1077383012  (lowest 48 bits: decides structures and slime chunks)
+  Sister seed     281476054093668  (same structures, different biomes)
+
+Nearest to 0, 0
+Structure            X     Z  Blocks  Appears if the biome is
+Village           -256  -256     351  plains, meadow, desert, savanna, taiga, snowy plains
+Swamp hut            0   128     136  swamp
+Ancient city       160    16     170  deep dark (around Y -51)
+...
+  Best 4x4 slime farm within 512: 6 slime chunks around -416, -64
+```
+
+```bash
+rbi seed structures 12345 --type village,trial_chambers --radius 3000 --tp
+rbi seed slime 12345 --radius 160                  # ASCII slime map + best 4x4 farm spot
+rbi seed groups 12345 --type swamp_hut --size 2    # double witch huts, with the AFK spot
+rbi seed search --require village:400 --require slime:64:6 --require '!ruined_portal:300' --max 5
+rbi seed map 12345 --out marshintine.svg           # an SVG survey map in RBI colours
+rbi seed world path/to/world                       # read a world's seed, version and data packs
+rbi vault add Marshintine --name "HQ" --tag farm,hq
+```
+
+Structure positions are *attempts*: the game still checks the biome there. The placement code is
+verified against an independent reference implementation for every structure type (see
+[Architecture](https://github.com/Edx-X11/Project-Files/wiki/Architecture-and-Data-Model)).
+Minecraft 26.1+ keeps the seed in `data/minecraft/world_gen_settings.dat`, not `level.dat`; `rbi seed world`
+reads both.
+
+### 🛠️ Harborlight Building Inspection (VRChat / Unity)
+
+```bash
+rbi archive udon --problems      # UdonSharp scripts and editor tools
+rbi archive textures --problems  # Tex_Book_Albedo.png + Tex_Book_Normal.png sets
+rbi archive meshes               # OBJ meshes: triangles, size in metres, materials, UVs
+rbi archive unity                # .meta GUIDs and prefab / scene / material references
+```
+
+What `udon` catches, from real world-building sessions:
+
+- public methods without a leading `_` that **any player can call on everyone** with
+  `SendCustomNetworkEvent` (unless they check `NetworkCalling.InNetworkCall`);
+- synced state written under `Networking.IsMaster` (the master isn't always the owner);
+- `List<T>`, LINQ, lambdas, `try`/`catch` and other C# that Udon can't compile;
+- editor tools that set a field the target script doesn't have (`destinationPoint` on a script whose field is
+  `destination`): Unity skips those **silently**, so the button "works" and nothing is wired;
+- editor tools that call classes that aren't in the project, add `UdonBehaviour` by hand, or swallow errors.
+
+It is a pattern check, not a compiler: Build & Test in the VRChat SDK is still the real proof.
+
+### 📦 OW2 Import/Export (`rbi crate`)
+
+```bash
+rbi crate pack "Assets/**" --out harborlight.crate.zip --label "for the laptop"
+rbi crate peek harborlight.crate.zip
+rbi crate unpack harborlight.crate.zip --to ../elsewhere   # refuses tampered, escaping or unlisted files
+```
+
+OW2 deals between worlds. OW2 does not ask questions. OW2 *does* check every SHA-256.
+
+### 💰 Finance: the status report (`rbi status`) and the dashboard (`rbi serve`)
+
+`rbi status` values the archive in **BaaBucks** (5 BB a file, plus 1 BB per 10 lines or 10 KB; OW2 takes
+13% for "logistics") and reports by branch, department and Baa.
+
+`rbi serve` opens the same views as a local web page at <http://127.0.0.1:8080> in the dusk palette:
+files, duplicates and a survey page that draws seed maps. It listens on your machine only and is read-only.
+
+## The worlds and the cast
+
+Every file can belong to a **world** (a branch office), an **owner** (a Baa) and a **department**.
+
+| World (`--world`) | Game | | Baa (`--owner`) | Role |
+|---|---|---|---|---|
+| `marshintine` | Minecraft (HQ) | | `redbaa` | Co-founder and CEO |
+| `dnd` | Marshintine campaign (D&D 5e) | | `bluebaa` | Co-founder |
+| `harborlight` | VRChat (Harborlight Loft) | | `graybaa` | RedBaa's evil doppelganger |
+| `rbifarms` | Stardew Valley | | `purplebaa` | BlueBaa's evil doppelganger |
+| `tamriel` | Skyrim / ESO | | `greenbaa` | The eco-friendly Baa |
+| `bg3`, `corekeeper`, `fallout76`, `lotro` | their games | | `pinkbaa` | Is just PinkBaa |
+| `blackdesert`, `aion2` | House Marshintine and friends | | `ow2` | Black-market dealer between worlds |
+| `hq` | everything else | | | |
+
+Departments: `rnd`, `surveying`, `baaboost`, `web`, `infra`, `qa`, `import-export`, `archive`.
+The [lore page](https://github.com/Edx-X11/Project-Files/wiki/Lore-and-Multiverse-Integration) explains
+who everyone is and how the in-universe names map to real features.
+
+<div align="center"><img src="docs/brand/rbi-cast.jpg" alt="The Complete Baa Multiverse cast lineup" width="640"></div>
+
+## Project layout
+
+```text
+Project-Files/
+├── src/main/java/io/github/edxx11/rbi/
+│   ├── Rbi.java              entry point and command router
+│   ├── cli/                  commands, argument parsing, tables, colours
+│   ├── archive/              index, filing, search, snapshots, reports, world-asset checks
+│   ├── seed/ structure/      seeds, world files, Minecraft structure placement
+│   ├── slime/ farm/ search/  slime chunks, multi-structure farms, seed search
+│   ├── library/              the Seed Vault
+│   ├── ow2/                  crates
+│   ├── report/ render/ web/  BaaBucks, status memo, SVG maps, dashboard
+│   ├── lore/                 worlds, Baas, departments
+│   └── util/                 JSON, NBT, image sizes, atomic writes
+├── src/test/                 JUnit 5 tests and reference placement vectors
+├── tools/reference_placement.py   independent placement reference used by the tests
+├── archive/                  "The Basement": older projects, with salvage notes and INDEX.md
+├── docs/brand/               RBI art
+├── wiki/                     source of the GitHub wiki (published by CI)
+└── .github/workflows/        CI, releases and wiki publishing
+```
+
+## Building, testing and Replit
+
+```bash
+mvn -B verify            # compile with -Xlint:all, run every test, build target/rbi.jar
+mvn -B -q exec:java -Dexec.args="seed info Marshintine"   # run without building the jar
+```
+
+CI builds on every push and pull request, smoke-tests the jar, and attaches it to a GitHub release when
+you push a `v*` tag.
+
+**Replit**: import the repository and press **Run**. It builds the jar and prints the status report; then
+use the Shell tab (`java -jar target/rbi.jar help`). The dashboard only listens on 127.0.0.1, so it isn't
+exposed on Replit's public URL.
+
+## How it's built
+
+- **No runtime dependencies.** JSON, NBT (gzip / zlib / raw), PNG/JPEG headers, zips and the web server
+  (`jdk.httpserver`) all come from the JDK or small readers in `util/`.
+- **Safe by default.** Writes are atomic with `.bak` copies; snapshot and crate extraction refuse paths that
+  leave the target folder; the dashboard sends a strict Content-Security-Policy and escapes everything.
+- **Correct maths, checked twice.** Structure placement follows Minecraft's `random_spread` algorithm and is
+  compared against a separate Python implementation on thousands of values.
+- **Locale-proof output.** Numbers and reports are formatted the same on every machine.
+
+More in the wiki: [Getting Started](https://github.com/Edx-X11/Project-Files/wiki/Getting-Started) ·
+[User Guide](https://github.com/Edx-X11/Project-Files/wiki/User-Guide-and-Commands) ·
+[Architecture](https://github.com/Edx-X11/Project-Files/wiki/Architecture-and-Data-Model) ·
+[Roadmap](https://github.com/Edx-X11/Project-Files/wiki/Future-Roadmap-and-Contributing).
+
+## Roadmap
+
+- [x] Archive, filing, search, snapshots, reports, crates, status, dashboard
+- [x] Seed survey: 15 structure types, slime chunks, farm groups, multi-filter search, SVG maps
+- [x] World inspection: UdonSharp, textures, OBJ meshes, Unity GUIDs
+- [ ] Biome checks for structure attempts (a biome source port, so "attempt" becomes "confirmed")
+- [ ] Watch mode: `rbi archive scan --watch`
+- [ ] Fix-it mode for the UdonSharp checker (suggest the `_` rename or the `InNetworkCall` guard as a patch)
+- [ ] An E_DX Rose theme for the dashboard alongside the dusk palette
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `mvn -B verify` before opening a PR, keep the tool free of
+runtime dependencies, and add a test for any bug you fix. New lore is welcome too, as long as the CEO approves.
+See [Future Roadmap and Contributing](https://github.com/Edx-X11/Project-Files/wiki/Future-Roadmap-and-Contributing).
+
+## Licence and credits
+
+MIT, see [LICENSE.md](LICENSE.md). RBIndustries, the Baas, Marshintine, Harborlight Loft and all associated
+art are by EDX (RedBaa). Minecraft is a trademark of Mojang; VRChat, Unity and the other games named here
+belong to their owners. This project isn't affiliated with any of them.
+
+<div align="center"><sub>Filed by the RBI Records Department. The coffee machine is still broken.</sub></div>

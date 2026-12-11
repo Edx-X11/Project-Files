@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>RBI crate</title>
+  <defs>
+    <clipPath id="body"><rect x="22" y="34" width="212" height="196" rx="20"/></clipPath>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="128" cy="238" rx="96" ry="10" fill="#241A17" opacity="0.35"/>
+  <g clip-path="url(#body)">
+    <rect x="22" y="34" width="212" height="196" fill="#C98A4B"/>
+    <!-- planks -->
+    <rect x="22" y="96" width="212" height="4" fill="#A86D36"/>
+    <rect x="22" y="164" width="212" height="4" fill="#A86D36"/>
+    <!-- brace -->
+    <polygon points="40,212 64,212 216,58 192,58" fill="#B8783F"/>
+    <!-- frame -->
+    <rect x="22" y="34" width="212" height="30" fill="#8C5A2B"/>
+    <rect x="22" y="200" width="212" height="30" fill="#8C5A2B"/>
+    <rect x="22" y="34" width="30" height="196" fill="#8C5A2B"/>
+    <rect x="204" y="34" width="30" height="196" fill="#8C5A2B"/>
+    <!-- nails -->
+    <g fill="#E0A458">
+      <circle cx="37" cy="49" r="4"/><circle cx="219" cy="49" r="4"/>
+      <circle cx="37" cy="215" r="4"/><circle cx="219" cy="215" r="4"/>
+    </g>
+  </g>
+  <rect x="22" y="34" width="212" height="196" rx="20" fill="none" stroke="#241A17" stroke-width="10"/>
+  <!-- stencilled plate -->
+  <rect x="66" y="96" width="124" height="72" rx="12" fill="#F3E6D3" stroke="#241A17" stroke-width="6"/>
+  <text x="128" y="152" text-anchor="middle" font-family="Bitter" font-weight="800" font-size="58" letter-spacing="-1">
+    <tspan fill="#C8414B">R</tspan><tspan fill="#4FA3A8">B</tspan>
+  </text>
+</svg>

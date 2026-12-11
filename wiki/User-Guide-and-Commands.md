@@ -142,12 +142,31 @@ rbi vault export --out seeds.json        # and: rbi vault import seeds.json
 ## `rbi crate`: OW2 Import/Export
 
 ```bash
-rbi crate pack "Assets/**" --out harborlight.crate.zip --label "for the laptop" --world harborlight
-rbi crate peek harborlight.crate.zip
-rbi crate unpack harborlight.crate.zip --to ../elsewhere
+rbi crate pack "Assets/**" --out harborlight --label "for the laptop" --world harborlight
+rbi crate open harborlight.crate
+rbi crate peek harborlight.crate
+rbi crate unpack harborlight.crate --to ../elsewhere
 ```
 
-A crate is an ordinary zip plus `rbi-crate.json`: each file's path, size, SHA-256 and filing. Unpacking refuses
+| Command | What it does |
+|---|---|
+| `rbi crate pack [path or glob]` | Packs archived files into a crate. `--out` defaults to the archive folder's name, and `.crate` is added when you leave it off. |
+| `rbi crate open NAME.crate` | Shows the label, date, size and files, then asks *Unpack it?* Unpacks beside the crate into a new folder (`name`, or `name (2)` if that exists). `--to DIR` picks the folder, `--yes` skips the question, `--pause` waits for Enter before closing. |
+| `rbi crate peek NAME.crate` | Lists what's inside without asking anything. |
+| `rbi crate unpack NAME.crate --to DIR` | Unpacks straight away; `--overwrite` replaces existing files. |
+
+### Double-clicking a crate
+
+The installers register `.crate` for your account (no admin needed):
+
+- **Windows:** crates get the crate icon. Double-click runs `rbi crate open "<file>" --pause` in a console window; right-click → **Unpack here** skips the question.
+- **Linux (KDE, GNOME and others):** the installer adds the `application/vnd.rbi.crate` MIME type, the icon and a hidden `RBI Crate` app, then makes it the default. Desktops recognise a crate by its signature, so it works even if the file is renamed. Set `RBI_NO_FILE_TYPE=1` to skip this.
+
+Re-running the installer is safe, and it is how machines that already have rbi pick up the file type.
+
+> Rust's `cargo` also uses `.crate` for its packages. Those are gzip tarballs, so the signature tells them apart, and rbi won't open them.
+
+A crate is a zip plus `rbi-crate.json`: each file's path, size, SHA-256 and filing. Unpacking refuses
 files that don't match the manifest ("counterfeit"), files that aren't listed, and paths that try to leave the
 target folder. Limits: 2 GB per file, 100,000 files.
 

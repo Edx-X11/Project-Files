@@ -81,6 +81,55 @@ class CrateTest {
     }
 
     @Test
+    void crateFilesStartWithTheirSignature() throws IOException {
+        ArchiveDb db = archive();
+        Path crate = Crate.withExtension(dir.resolve("ship"));
+        assertEquals("ship.crate", crate.getFileName().toString());
+        Crate.pack(db.root(), List.copyOf(db.entries()), crate, "Signed");
+        assertTrue(Crate.hasSignature(crate));
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(crate.toFile())) {
+            ZipEntry first = z.entries().nextElement();
+            assertEquals("mimetype", first.getName());
+            assertEquals(ZipEntry.STORED, first.getMethod());
+            assertEquals(Crate.MEDIA_TYPE, new String(z.getInputStream(first).readAllBytes(), StandardCharsets.US_ASCII));
+            assertTrue(z.getComment().startsWith("RBI crate"));
+        }
+        assertEquals(2, Crate.manifest(crate).get("formatVersion") instanceof Number n ? n.intValue() : -1);
+        assertEquals("other.zip", Crate.withExtension(dir.resolve("other.zip")).getFileName().toString());
+    }
+
+    @Test
+    void olderCratesWithoutASignatureStillOpen() throws IOException {
+        Path old = dir.resolve("old.crate.zip");
+        try (ZipOutputStream z = new ZipOutputStream(Files.newOutputStream(old))) {
+            put(z, "files/good.txt", "hello");
+            put(z, "rbi-crate.json", "{\"format\":\"rbi-crate\",\"label\":\"old\",\"files\":[{\"path\":\"good.txt\",\"sha256\":\"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\"}]}");
+        }
+        assertFalse(Crate.hasSignature(old));
+        assertEquals(1, Crate.unpack(old, dir.resolve("o"), false).written());
+    }
+
+    @Test
+    void defaultDestinationIsBesideTheCrateAndNeverExisting() throws IOException {
+        Path crate = dir.resolve("Harborlight.crate");
+        Files.writeString(crate, "x");
+        assertEquals(dir.resolve("Harborlight").toAbsolutePath(), Crate.defaultDestination(crate));
+        Files.createDirectories(dir.resolve("Harborlight"));
+        assertEquals(dir.resolve("Harborlight (2)").toAbsolutePath(), Crate.defaultDestination(crate));
+        assertEquals(dir.resolve("old").toAbsolutePath(), Crate.defaultDestination(dir.resolve("old.crate.zip")));
+    }
+
+    @Test
+    void aPlainZipIsNotSigned() throws IOException {
+        Path zip = dir.resolve("p.zip");
+        try (ZipOutputStream z = new ZipOutputStream(Files.newOutputStream(zip))) {
+            put(z, "mimetype", Crate.MEDIA_TYPE);  // right name and text, but deflated: not the signature
+        }
+        assertFalse(Crate.hasSignature(zip));
+        assertFalse(Crate.hasSignature(dir.resolve("missing.crate")));
+    }
+
+    @Test
     void notACrate() throws IOException {
         Path zip = dir.resolve("plain.zip");
         try (ZipOutputStream z = new ZipOutputStream(Files.newOutputStream(zip))) {

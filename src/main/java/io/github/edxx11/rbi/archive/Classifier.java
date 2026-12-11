@@ -55,7 +55,7 @@ public final class Classifier {
                 || "Minecraft pack metadata".equals(language)) {
             return Department.SURVEYING;
         }
-        if (lowerPath.endsWith(".crate.zip") || lowerPath.contains("crates/")) {
+        if (lowerPath.endsWith(".crate") || lowerPath.endsWith(".crate.zip") || lowerPath.contains("crates/")) {
             return Department.IMPORT_EXPORT;
         }
         return switch (language) {

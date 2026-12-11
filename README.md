@@ -177,12 +177,12 @@ It's built from vanilla data by `tools/build_rbi_datapack.py` and checked by `to
 ### 📦 OW2 Import/Export (`rbi crate`)
 
 ```bash
-rbi crate pack "Assets/**" --out harborlight --label "for the laptop"   # makes harborlight.crate
-rbi crate open harborlight.crate                 # shows what's inside, asks before unpacking
-rbi crate unpack harborlight.crate --to ../elsewhere   # refuses tampered, escaping or unlisted files
+rbi crate pack "Assets/**" --out harborlight --label "for the laptop"   # makes harborlight.rbicrate
+rbi crate open harborlight.rbicrate                 # shows what's inside, asks before unpacking
+rbi crate unpack harborlight.rbicrate --to ../elsewhere   # refuses tampered, escaping or unlisted files
 ```
 
-`.crate` is RBI's own file type: a zip inside, with its own signature and icon. The installers register it, so
+`.rbicrate` is RBI's own file type: a zip inside, with its own signature and icon. The installers register it, so
 double-clicking a crate on Windows or Linux (KDE and other desktops) opens a window that lists the contents and
 asks before unpacking. Windows also gets an **Unpack here** item on the right-click menu.
 

@@ -84,7 +84,7 @@ class CrateTest {
     void crateFilesStartWithTheirSignature() throws IOException {
         ArchiveDb db = archive();
         Path crate = Crate.withExtension(dir.resolve("ship"));
-        assertEquals("ship.crate", crate.getFileName().toString());
+        assertEquals("ship.rbicrate", crate.getFileName().toString());
         Crate.pack(db.root(), List.copyOf(db.entries()), crate, "Signed");
         assertTrue(Crate.hasSignature(crate));
         try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(crate.toFile())) {
@@ -111,7 +111,7 @@ class CrateTest {
 
     @Test
     void defaultDestinationIsBesideTheCrateAndNeverExisting() throws IOException {
-        Path crate = dir.resolve("Harborlight.crate");
+        Path crate = dir.resolve("Harborlight.rbicrate");
         Files.writeString(crate, "x");
         assertEquals(dir.resolve("Harborlight").toAbsolutePath(), Crate.defaultDestination(crate));
         Files.createDirectories(dir.resolve("Harborlight"));
@@ -126,7 +126,7 @@ class CrateTest {
             put(z, "mimetype", Crate.MEDIA_TYPE);  // right name and text, but deflated: not the signature
         }
         assertFalse(Crate.hasSignature(zip));
-        assertFalse(Crate.hasSignature(dir.resolve("missing.crate")));
+        assertFalse(Crate.hasSignature(dir.resolve("missing.rbicrate")));
     }
 
     @Test

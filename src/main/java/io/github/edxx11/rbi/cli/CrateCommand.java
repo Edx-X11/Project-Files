@@ -27,7 +27,7 @@ public final class CrateCommand implements Command {
 
     @Override
     public String summary() {
-        return "OW2 Import/Export: pack files into a .crate (checked by SHA-256) and open it anywhere";
+        return "OW2 Import/Export: pack files into a .rbicrate (checked by SHA-256) and open it anywhere";
     }
 
     @Override
@@ -35,20 +35,20 @@ public final class CrateCommand implements Command {
         return """
                 rbi crate <what> ...   OW2's black-market import/export. No questions asked, every hash checked.
 
-                  pack [path or glob] [--out NAME.crate] [--label TEXT] [--world W] [--owner BAA] [--dept D] [--tag T]
+                  pack [path or glob] [--out NAME.rbicrate] [--label TEXT] [--world W] [--owner BAA] [--dept D] [--tag T]
                         packs archived files (everything matching the path/glob and the filters);
-                        the default name is the archive folder's, and .crate is added if you leave it off
-                  open NAME.crate [--to DIR] [--yes] [--pause]
+                        the default name is the archive folder's, and .rbicrate is added if you leave it off
+                  open NAME.rbicrate [--to DIR] [--yes] [--pause]
                         shows what's inside and where it would go, then asks before unpacking
-                        (this is what double-clicking a .crate runs); --yes skips the question
-                  peek NAME.crate                  what's inside, without unpacking
-                  unpack NAME.crate --to DIR [--overwrite]
+                        (this is what double-clicking a .rbicrate runs); --yes skips the question
+                  peek NAME.rbicrate               what's inside, without unpacking
+                  unpack NAME.rbicrate --to DIR [--overwrite]
                         unpacks without asking
 
                 Every file is checked against the crate's manifest: files that don't match ("counterfeit"),
                 files the manifest doesn't list, and paths that try to escape the folder are refused.
 
-                A .crate is a zip inside (like .jar), so 7-Zip can open one too, but only rbi checks it.
+                A .rbicrate is a zip inside (like .jar), so 7-Zip can open one too, but only rbi checks it.
 
                 Shared: --root DIR (the archive to pack from)
                 """;

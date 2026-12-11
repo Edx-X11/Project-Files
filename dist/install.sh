@@ -2,7 +2,7 @@
 # RBI Archive installer for macOS and Linux.
 #   curl -fsSL https://edx-x11.github.io/Project-Files/install.sh | sh
 # Installs the latest rbi.jar and the rbi launcher into ~/.rbi/bin, checking every download against the
-# release's SHA256SUMS. On Linux it also registers the .crate file type (icon, and double-click opens it
+# release's SHA256SUMS. On Linux it also registers the .rbicrate file type (icon, and double-click opens it
 # with rbi). Set RBI_INSTALL to use another folder; RBI_NO_FILE_TYPE=1 skips the file type.
 # Re-run any time; `rbi update` updates the jar from inside rbi.
 set -eu
@@ -41,7 +41,7 @@ mv -f "$TMP/rbi" "$DEST/rbi"
 chmod +x "$DEST/rbi"
 say "Installed rbi. Checksums OK."
 
-# ---------------------------------------------------------------- .crate file type (Linux desktops)
+# ---------------------------------------------------------------- .rbicrate file type (Linux desktops)
 if [ "$(uname -s)" = "Linux" ] && [ -z "${RBI_NO_FILE_TYPE:-}" ]; then
   DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
   for size in 48 64 128 256; do
@@ -61,7 +61,7 @@ if [ "$(uname -s)" = "Linux" ] && [ -z "${RBI_NO_FILE_TYPE:-}" ]; then
     <magic priority="80">
       <match type="string" offset="30" value="mimetypeapplication/vnd.rbi.crate"/>
     </magic>
-    <glob pattern="*.crate" weight="60"/>
+    <glob pattern="*.rbicrate" weight="60"/>
   </mime-type>
 </mime-info>
 XML
@@ -81,7 +81,7 @@ DESKTOP
   command -v xdg-mime >/dev/null 2>&1 && xdg-mime default rbi-crate.desktop application/vnd.rbi.crate >/dev/null 2>&1 || true
   command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$DATA/icons/hicolor" >/dev/null 2>&1 || true
   for k in kbuildsycoca6 kbuildsycoca5; do command -v $k >/dev/null 2>&1 && { $k >/dev/null 2>&1 || true; break; }; done
-  say "Registered .crate files: double-click one to look inside and unpack it."
+  say "Registered .rbicrate files: double-click one to look inside and unpack it."
 fi
 
 if ! command -v java >/dev/null 2>&1; then

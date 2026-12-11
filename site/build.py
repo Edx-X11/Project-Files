@@ -55,7 +55,7 @@ FLOORS = [
      "trigger, editor tools that set fields that don't exist, texture sets, OBJ meshes and broken .meta GUIDs."),
     ("5", "The Terrain Office", "datapacks/", "RBI Marshintine Seasons, a Minecraft 26.3 data pack: autumn woods, "
      "harbour rainforests and sheep country."),
-    ("B", "OW2 Import/Export", "rbi crate", "Pack files into a .crate, RBI's own file type with a SHA-256 for every file. Double-click "
+    ("B", "OW2 Import/Export", "rbi crate", "Pack files into a .rbicrate, RBI's own file type with a SHA-256 for every file. Double-click "
      "one to look inside; unpacking refuses anything counterfeit. OW2 always delivers. Eventually."),
 ]
 

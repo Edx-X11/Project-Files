@@ -1,7 +1,7 @@
 # RBI Archive installer for Windows (PowerShell 5.1+).
 #   irm https://edx-x11.github.io/Project-Files/install.ps1 | iex
 # Installs the latest rbi.jar and the rbi.cmd launcher into %LOCALAPPDATA%\RBI\bin, checking every download
-# against the release's SHA256SUMS, adds that folder to your user PATH, and registers the .crate file type
+# against the release's SHA256SUMS, adds that folder to your user PATH, and registers the .rbicrate file type
 # for your account (crate icon; double-click shows what's inside and asks before unpacking). No admin needed.
 # Set $env:RBI_INSTALL to use another folder, or $env:RBI_NO_FILE_TYPE = '1' to skip the file type.
 $ErrorActionPreference = 'Stop'
@@ -40,7 +40,7 @@ try {
 }
 Write-Host 'Installed rbi. Checksums OK.'
 
-# ---------------------------------------------------------------- .crate file type (this user only)
+# ---------------------------------------------------------------- .rbicrate file type (this user only)
 if (-not $env:RBI_NO_FILE_TYPE) {
     $classes = 'HKCU:\Software\Classes'
     $launcher = Join-Path $dest 'rbi.cmd'
@@ -49,9 +49,9 @@ if (-not $env:RBI_NO_FILE_TYPE) {
         New-Item -Path $path -Force | Out-Null
         Set-ItemProperty -Path $path -Name '(default)' -Value $value
     }
-    Set-Default "$classes\.crate" 'RBI.Crate'
-    Set-ItemProperty -Path "$classes\.crate" -Name 'Content Type' -Value 'application/vnd.rbi.crate'
-    Set-ItemProperty -Path "$classes\.crate" -Name 'PerceivedType' -Value 'compressed'
+    Set-Default "$classes\.rbicrate" 'RBI.Crate'
+    Set-ItemProperty -Path "$classes\.rbicrate" -Name 'Content Type' -Value 'application/vnd.rbi.crate'
+    Set-ItemProperty -Path "$classes\.rbicrate" -Name 'PerceivedType' -Value 'compressed'
     Set-Default "$classes\RBI.Crate" 'RBI crate'
     Set-Default "$classes\RBI.Crate\DefaultIcon" "`"$icon`""
     Set-Default "$classes\RBI.Crate\shell" 'open'
@@ -62,7 +62,7 @@ if (-not $env:RBI_NO_FILE_TYPE) {
     # Tell Explorer, so the crate icon shows up without signing out.
     Add-Type -Namespace RBI -Name Shell -MemberDefinition '[DllImport("shell32.dll")] public static extern void SHChangeNotify(int e, uint f, IntPtr a, IntPtr b);'
     [RBI.Shell]::SHChangeNotify(0x08000000, 0, [IntPtr]::Zero, [IntPtr]::Zero)
-    Write-Host 'Registered .crate files: double-click one to look inside and unpack it.'
+    Write-Host 'Registered .rbicrate files: double-click one to look inside and unpack it.'
 }
 
 $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')

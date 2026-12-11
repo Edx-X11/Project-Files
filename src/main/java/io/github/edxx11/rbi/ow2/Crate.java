@@ -27,7 +27,7 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 /**
- * OW2's black-market crates: the {@code .crate} file type, for moving work between machines, worlds or people.
+ * OW2's black-market crates: the {@code .rbicrate} file type, for moving work between machines, worlds or people.
  *
  * <p>A crate is a zip container with a fixed start, the way {@code .jar}, {@code .epub} and {@code .odt} files are:
  * <ol>
@@ -45,7 +45,7 @@ public final class Crate {
 
     /** The crate media type, also the contents of the {@code mimetype} entry. */
     public static final String MEDIA_TYPE = "application/vnd.rbi.crate";
-    public static final String EXTENSION = ".crate";
+    public static final String EXTENSION = ".rbicrate";
     public static final int FORMAT_VERSION = 2;
     static final String MIMETYPE = "mimetype";
     /** Where the media type starts in every crate: the 30-byte local file header plus the 8-byte name. */
@@ -140,7 +140,7 @@ public final class Crate {
         return new Packed(out, manifest.size(), total);
     }
 
-    /** Whether the file starts like a {@code .crate} (the {@code mimetype} entry). Older crates don't. */
+    /** Whether the file starts like a {@code .rbicrate} (the {@code mimetype} entry). Older crates don't. */
     public static boolean hasSignature(Path file) {
         byte[] want = (MIMETYPE + MEDIA_TYPE).getBytes(StandardCharsets.US_ASCII);
         try (InputStream in = Files.newInputStream(file)) {
@@ -153,7 +153,7 @@ public final class Crate {
         }
     }
 
-    /** {@code name.crate} for a name without an extension; anything else is left alone. */
+    /** {@code name.rbicrate} for a name without an extension; anything else is left alone. */
     public static Path withExtension(Path p) {
         String n = p.getFileName().toString();
         return n.contains(".") ? p : p.resolveSibling(n + EXTENSION);
@@ -162,7 +162,7 @@ public final class Crate {
     /** The folder a crate unpacks into by default: next to it, named after it, never an existing folder. */
     public static Path defaultDestination(Path crate) {
         String n = crate.getFileName().toString();
-        for (String ext : new String[]{".crate.zip", EXTENSION, ".zip"}) {
+        for (String ext : new String[]{".crate.zip", EXTENSION, ".crate", ".zip"}) {
             if (n.toLowerCase(java.util.Locale.ROOT).endsWith(ext) && n.length() > ext.length()) {
                 n = n.substring(0, n.length() - ext.length());
                 break;

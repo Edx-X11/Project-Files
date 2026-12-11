@@ -81,7 +81,7 @@ snapshots contain it. Restores re-hash every object before writing it.
 spreadsheets intact. Each seed has a name, notes, tags, a Minecraft version, the date it was added, and the original text if it was
 typed as words.
 
-### Crates (`*.crate`)
+### Crates (`*.rbicrate`)
 
 A zip with a fixed layout, the same trick `.jar`, `.odt` and `.epub` use:
 

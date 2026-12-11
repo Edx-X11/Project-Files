@@ -38,6 +38,11 @@ public final class Console {
         out.println();
     }
 
+    /** Whether output is coloured. */
+    public boolean colour() {
+        return colour;
+    }
+
     public void heading(String s) {
         out.println(paint("1;38;2;224;164;88", s));
     }

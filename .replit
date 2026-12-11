@@ -1,13 +1,12 @@
-compile = "javac -classpath .:target/dependency/* -d . $(find . -type f -name '*.java')"
-run = "java -classpath .:target/dependency/* Main"
-entrypoint = "src/main/java/Main.java"
-hidden = ["**/*.class"]
+# RBI Archive on Replit: press Run to build the jar and open the status memo.
+# Then use the Shell tab:  java -jar target/rbi.jar help
+run = "mvn -q -B -DskipTests package && java -jar target/rbi.jar status"
+entrypoint = "src/main/java/io/github/edxx11/rbi/Rbi.java"
+hidden = ["target", ".rbi/objects", "**/*.class"]
+modules = ["java-21"]
 
-[packager]
-language = "java"
-
-[packager.features]
-packageSearch = true
+[nix]
+channel = "stable-24_05"
 
 [languages.java]
 pattern = "**/*.java"
@@ -18,47 +17,5 @@ start = "jdt-language-server"
 [unitTest]
 language = "java"
 
-[nix]
-channel = "stable-22_11"
-
-[debugger]
-support = true
-
-[debugger.compile]
-command = "javac -classpath .:/run_dir/junit-4.12.jar:target/dependency/* -g -d . $(find . -type f -name '*.java')"
-
-[debugger.interactive]
-transport = "localhost:0"
-connectTimeout = 60
-startCommand = "java-debug"
-
-[debugger.interactive.initializeMessage]
-command = "initialize"
-type = "request"
-
-[debugger.interactive.initializeMessage.arguments]
-adapterID = "cppdbg"
-clientID = "replit"
-clientName = "replit.com"
-columnsStartAt1 = true
-linesStartAt1 = true
-locale = "en-us"
-pathFormat = "path"
-supportsInvalidatedEvent = true
-supportsProgressReporting = true
-supportsRunInTerminalRequest = true
-supportsVariablePaging = true
-supportsVariableType = true
-
-[debugger.interactive.launchMessage]
-command = "launch"
-type = "request"
-
-[debugger.interactive.launchMessage.arguments]
-classPaths = ["."]
-mainClass = "Main"
-
-[deployment]
-build = ["javac", "-classpath", ".:target/dependency/*", "-d", ".", "$(find . -type f -name '*.java')"]
-run = ["java", "-classpath", ".:target/dependency/*", "Main"]
-deploymentTarget = "cloudrun"
+# The dashboard (`rbi serve`) listens on 127.0.0.1 only. Replit forwards ports to a public URL,
+# so there is deliberately no [[ports]] or [deployment] section here.

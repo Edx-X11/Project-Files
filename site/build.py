@@ -73,7 +73,7 @@ SEASONS = [  # name, colour, ink, vanilla biome  (colours from tools/build_rbi_d
     ("RedBaa's Rust Woods", "#9c3b2a", "#f1dfe3", "dark forest"),
     ("Seasonal Birchwood", "#b8ac58", "#160c12", "birch forest"),
     ("Harbour Rainforest", "#4fa3a8", "#160c12", "jungle"),
-    ("Temperate Rainforest", "#4f7f3a", "#f1dfe3", "old-growth taiga"),
+    ("Temperate Rainforest", "#447034", "#f1dfe3", "old-growth taiga"),
     ("Marshintine Pastures", "#e8c27f", "#160c12", "plains and meadow"),
 ]
 
@@ -118,7 +118,9 @@ def page(title: str, body: str, current: str, description: str, path: str = "", 
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="{robots}">
 <meta name="google-site-verification" content="t77h4sggH3XgYMzs8NRdiyl2HV5ctr5A-AEgLKgyeEc">
-<meta name="theme-color" content="#160c12">
+<meta name="theme-color" content="#160c12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf4f5" media="(prefers-color-scheme: light)">
+<script>try{{var t=localStorage.getItem('edx-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{SITE_URL}rbi-banner.png">
@@ -139,6 +141,7 @@ def page(title: str, body: str, current: str, description: str, path: str = "", 
 <header class="masthead">
   <a class="brand" href="index.html"><img src="rbi-seal.png" alt="" width="40" height="40"><span><span class="r">R</span><span class="b">B</span>INDUSTRIES</span></a>
   <nav aria-label="Site">{links}</nav>
+  <button class="theme-toggle" type="button" aria-label="Switch to the light theme"><svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>
 <main id="main">
 {body}

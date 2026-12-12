@@ -145,9 +145,11 @@ pre code { background: none; padding: 0; font-size: 0.82rem; }
 .plate {
   margin: 0; position: relative;
   border: 1px solid var(--night3); border-radius: 18px; overflow: hidden; background: var(--night1);
-  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
+  box-shadow: 0 30px 80px -40px var(--shadow, rgb(0 0 0 / 0.8));
 }
 .plate svg { width: 100%; height: auto; }
+/* the map is a night-time survey in both themes */
+.plate svg { display: block; background: #0f080c; }
 .plate figcaption {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem;
   padding: 0.8rem 1.1rem; border-top: 1px solid var(--night3); font-size: var(--step--1); color: var(--dim);
@@ -276,3 +278,52 @@ pre code { background: none; padding: 0; font-size: 0.82rem; }
   }
   .plate .ring { display: none; }
 }
+
+/* ---------------------------------------------------------------- Rose Dawn, the light theme
+   Used when the browser prefers light, unless the visitor picked dark with the theme button; or when they picked light. */
+@media (prefers-color-scheme: light) {
+:root:not([data-theme="dark"]) {
+  --night0: #efe2e5;
+  --night1: #fbf4f5;
+  --night2: #f5e9ec;
+  --night3: #ecd9de;
+  --night4: #dcc0c7;
+  --dim: #5c4452;
+  --ink: #3a2430;
+  --bright: #22121a;
+  --rose: #9e475c;
+  --blush: #8a3449;
+  --deep: #933f53;
+  --on-accent: #ffffff;
+  color-scheme: light;
+  --shadow: rgba(110, 50, 68, 0.3);
+  /* the Baas, a shade darker so they read on light */
+  --redbaa: #b2343e;
+  --bluebaa: #256a6f;
+}
+}
+:root[data-theme="light"] {
+  --night0: #efe2e5;
+  --night1: #fbf4f5;
+  --night2: #f5e9ec;
+  --night3: #ecd9de;
+  --night4: #dcc0c7;
+  --dim: #5c4452;
+  --ink: #3a2430;
+  --bright: #22121a;
+  --rose: #9e475c;
+  --blush: #8a3449;
+  --deep: #933f53;
+  --on-accent: #ffffff;
+  color-scheme: light;
+  --shadow: rgba(110, 50, 68, 0.3);
+  /* the Baas, a shade darker so they read on light */
+  --redbaa: #b2343e;
+  --bluebaa: #256a6f;
+}
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--night4); background: transparent; color: var(--dim); cursor: pointer; flex-shrink: 0; }
+.theme-toggle:hover { color: var(--rose); border-color: var(--rose); }
+.theme-toggle:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.theme-toggle .sun { display: none; } .theme-toggle.is-light .sun { display: block; } .theme-toggle.is-light .moon { display: none; }
+.masthead .theme-toggle { margin-left: 0.5rem; }
+@media (max-width: 640px) { .masthead .theme-toggle { margin-left: auto; } }

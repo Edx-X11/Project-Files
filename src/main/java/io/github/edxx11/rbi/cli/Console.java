@@ -99,6 +99,21 @@ public final class Console {
         return paint("38;2;168;149;127", s);
     }
 
+    /** A bold title in the main text colour. */
+    public String heading2(String s) {
+        return paint("1;38;2;241;223;227", s);
+    }
+
+    public String bold(String s) {
+        return paint("1", s);
+    }
+
+    /** Any colour, as six hex digits (rrggbb). */
+    public String hex(String rrggbb, String s) {
+        int v = Integer.parseInt(rrggbb, 16);
+        return paint("38;2;" + (v >> 16 & 255) + ";" + (v >> 8 & 255) + ";" + (v & 255), s);
+    }
+
     public void error(String s) {
         err.println(colour ? "\u001b[38;2;200;65;75m" + s + RESET : s);
     }

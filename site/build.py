@@ -117,6 +117,7 @@ def page(title: str, body: str, current: str, description: str, path: str = "", 
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="{robots}">
+<meta name="google-site-verification" content="t77h4sggH3XgYMzs8NRdiyl2HV5ctr5A-AEgLKgyeEc">
 <meta name="theme-color" content="#160c12">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">

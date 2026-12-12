@@ -170,6 +170,34 @@ A crate is a zip plus `rbi-crate.json`: each file's path, size, SHA-256 and fili
 files that don't match the manifest ("counterfeit"), files that aren't listed, and paths that try to leave the
 target folder. Limits: 2 GB per file, 100,000 files.
 
+## `rbi weather`: the weather desk
+
+```bash
+rbi weather                 # the place in your time zone
+rbi weather Tokyo           # a place by name, the start of a name, or its number from --list
+rbi weather new york        # names with spaces work without quotes
+rbi weather here            # your area, from the location server
+rbi weather --list          # every place, with its weather now
+rbi weather Glasgow --fahrenheit
+rbi weather Glasgow --json  # the checked data, for scripts
+```
+
+Live weather from [EDX Live Weather](https://github.com/Edx-X11/E_DX-s-weather-script), the board in E_DX's VRChat
+worlds. It shows the current temperature and conditions, today's high and low, the place's local time, feels-like,
+humidity and wind, and a 3-day forecast. The bar down the side takes the board's colour for the weather.
+
+**Where the data comes from:** the same file the VRChat board reads, published to GitHub Pages every 30 minutes for
+48 places that cover every time zone. With no place given, rbi picks the one whose time zone matches your computer,
+the same rule the board uses, and sends nothing about you.
+
+**`here`** asks the board's location server (a Cloudflare Worker), which works out your rough area from your IP
+address and stores nothing. With a VPN on, it's the VPN's location. If the server can't be reached, rbi falls back to
+the place in your time zone and says so.
+
+**Checks:** every value is checked before it's shown, as on the board. Text loses control and text-direction
+characters and is length-capped, numbers must be real and sane, and replies are capped at 256 KB with a 15-second
+timeout and no redirects.
+
 ## `rbi baafetch`: the Baa Pen
 
 ```bash

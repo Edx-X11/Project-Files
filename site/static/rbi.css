@@ -178,13 +178,12 @@ pre code { background: none; padding: 0; font-size: 0.82rem; }
 .band + .band { border-top: 1px solid var(--night3); }
 .intro { max-width: var(--measure); color: var(--dim); margin-bottom: 2.5rem; }
 
-/* The building directory: departments by floor, the way the lobby board lists them. */
+/* Feature list: name and command on the left, description on the right. */
 .directory { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--rose); }
 .directory li {
-  display: grid; grid-template-columns: 4.5rem minmax(0, 15rem) minmax(0, 1fr); gap: 0.5rem 2rem; align-items: baseline;
+  display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 0.5rem 2rem; align-items: baseline;
   padding: 1.25rem 0; border-bottom: 1px solid var(--night3);
 }
-.directory .floor { font: 700 var(--step-2)/1 var(--serif); color: var(--rose); }
 .directory .dept { font: 700 var(--step-1)/1.25 var(--serif); color: var(--ink); }
 .directory .dept code { display: block; width: fit-content; margin-top: 0.35rem; font-size: 0.78rem; color: var(--bluebaa); }
 .directory p { margin: 0; color: var(--dim); max-width: 60ch; }
@@ -259,8 +258,7 @@ pre code { background: none; padding: 0; font-size: 0.82rem; }
   .hero, .memo, .seasons { grid-template-columns: minmax(0, 1fr); }
   .doc { grid-template-columns: minmax(0, 1fr); }
   .doc aside { position: static; }
-  .directory li { grid-template-columns: 3.2rem minmax(0, 1fr); }
-  .directory p { grid-column: 2; }
+  .directory li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .masthead { gap: 0.75rem; }

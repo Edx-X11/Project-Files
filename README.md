@@ -76,6 +76,7 @@ The installers download the latest `rbi.jar`, check its SHA-256 and put an `rbi`
 rbi archive scan        # index this folder
 rbi status              # the quarterly status report
 rbi baafetch            # this machine's details, beside a Baa
+rbi weather Glasgow     # live weather, from the EDX Live Weather board
 rbi update              # install a newer release when there is one
 ```
 
@@ -212,6 +213,24 @@ OW2 deals between worlds. OW2 does not ask questions. OW2 *does* check every SHA
 uptime, CPU, cores, memory and every GPU), beside a Baa in company colours. `--baa blue` swaps RedBaa for BlueBaa;
 `--plain` prints gromfetch's exact output with no Baa and no colour. Works on Linux, Windows and macOS. Want it in
 every new terminal? `echo 'rbi baafetch' >> ~/.bashrc`.
+
+### 🌦️ The weather desk (`rbi weather`)
+
+```text
+ ▌ Glasgow, GB   Local time 07:37
+ ▌ 6°  Light rain
+ ▌ H 8°   L 3°   Feels 3°   Humidity 89%   Wind 22 km/h
+ ▌
+ ▌ ■ Sat  7° / 2°     Overcast
+ ▌ ■ Sun  9° / 5°     Thunderstorm
+ ▌ ■ Mon  3° / -1°    Light snow
+```
+
+The [EDX Live Weather](https://github.com/Edx-X11/E_DX-s-weather-script) board from E_DX's VRChat worlds, in your
+terminal: the same 48 places, data and colours. `rbi weather` shows the place in your time zone,
+`rbi weather Tokyo` (or a place's number) shows that place, `rbi weather here` asks the board's location server
+for your area, and `--list` shows every place at once. Add `--fahrenheit` for °F and mph, or `--json` for scripts.
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 
 ### 💰 Finance: the status report (`rbi status`) and the dashboard (`rbi serve`)
 

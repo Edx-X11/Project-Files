@@ -2,10 +2,10 @@
 """
 Builds the RBI Archive website (GitHub Pages) into _site/.
 
-  python3 site/build.py --map marshintine.svg --status status.txt [--release release.json] [--out _site]
+  python3 site/build.py --map marshintine.svg [--release release.json] [--out _site]
 
 --map      an SVG from `rbi seed map` (the survey plate on the home page)
---status   the output of `rbi --no-color status` (the memo on the home page)
+--status   accepted for older workflows; no longer shown
 --release  GitHub's JSON for the latest release (optional; the page says "first release soon" without it)
 
 The guide pages come from wiki/*.md, so the site and the wiki never disagree.
@@ -43,22 +43,21 @@ LEGEND = [("Village", "#E0A458"), ("Pillager outpost", "#C8414B"), ("Desert pyra
           ("Shipwreck", "#B08A6A"), ("Ruined portal", "#7A5C9E"), ("Ancient city", "#2F6F73"),
           ("Trail ruins", "#C9825A"), ("Trial chambers", "#E8C27F"), ("Slime chunk", "#8FAE7A")]
 
-FLOORS = [
-    ("G", "Finance", "rbi status", "The quarterly memo: every file counted and valued in BaaBucks, by world, department and Baa. "
-     "OW2 takes 13% for logistics."),
-    ("1", "The Corporate Archive", "rbi archive", "Index any folder of projects. File things by world, owner and department, "
-     "search inside files, find duplicates, take snapshots and restore them with every hash checked."),
-    ("2", "Marshintine Surveying", "rbi seed", "Minecraft's real structure placement for 15 structure types, slime chunks, "
-     "quad witch huts and multi-filter seed search, drawn as maps like the one above."),
-    ("3", "The Seed Vault", "rbi vault", "Keep the seeds worth keeping, with names, notes and tags. Export them as CSV, JSON or Markdown."),
-    ("4", "Harborlight Building Inspection", "rbi archive udon", "For VRChat and Unity worlds: UdonSharp methods any player can "
-     "trigger, editor tools that set fields that don't exist, texture sets, OBJ meshes and broken .meta GUIDs."),
-    ("6", "The Baa Pen", "rbi baafetch", "gromfetch, RBI edition: your machine's OS, CPU, memory and every GPU, "
-     "beside a RedBaa or a BlueBaa. Linux, Windows and macOS."),
-    ("5", "The Terrain Office", "datapacks/", "RBI Marshintine Seasons, a Minecraft 26.3 data pack: autumn woods, "
-     "harbour rainforests and sheep country."),
-    ("B", "OW2 Import/Export", "rbi crate", "Pack files into a .rbicrate, RBI's own file type with a SHA-256 for every file. Double-click "
-     "one to look inside; unpacking refuses anything counterfeit. OW2 always delivers. Eventually."),
+FEATURES = [  # (what it is, command, what it does)
+    ("Project archive", "rbi archive", "Index any folder of projects. Tag files by project, owner and category, search inside "
+     "them, find duplicates, and take snapshots you can restore with every file's hash checked."),
+    ("Minecraft seed tools", "rbi seed", "Minecraft's own structure placement for 15 structure types, plus slime chunks, quad "
+     "witch huts and multi-filter seed search. Draws maps like the one above."),
+    ("Seed library", "rbi vault", "Save seeds with names, notes and tags, and export them as CSV, JSON or Markdown."),
+    ("VRChat world checks", "rbi archive udon", "Checks Unity and VRChat world projects: UdonSharp methods any player can trigger, "
+     "editor tools that set fields that don't exist, texture sets, OBJ meshes and broken .meta GUIDs."),
+    ("Verified file bundles", "rbi crate", "Pack files into a .rbicrate with a SHA-256 for every file. Double-click one to look "
+     "inside; unpacking stops if anything has been changed."),
+    ("Project summary", "rbi status", "A one-screen report of what's in the archive: files, lines and size by project and category."),
+    ("Weather", "rbi weather", "Live weather for 48 places, or where you are: the board from E_DX's VRChat worlds, with a "
+     "3-day forecast, in your terminal."),
+    ("System info", "rbi baafetch", "Your OS, CPU, memory and every GPU at a glance, on Linux, Windows and macOS."),
+    ("Minecraft data pack", "datapacks/", "Marshintine Seasons for Minecraft 26.3: seasonal forests, rainforests and meadows."),
 ]
 
 SEASONS = [  # name, colour, ink, vanilla biome  (colours from tools/build_rbi_datapack.py)
@@ -77,7 +76,7 @@ def esc(s: str) -> str:
 
 def page(title: str, body: str, current: str, description: str) -> str:
     nav = [("index.html", "Home"), ("getting-started.html", "Get started"), ("guide.html", "Commands"),
-           ("lore.html", "Lore"), (RELEASES, "Releases"), (f"https://github.com/{REPO}", "GitHub")]
+           (RELEASES, "Releases"), (f"https://github.com/{REPO}", "GitHub")]
     links = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>' for href, label in nav)
     full_title = "RBI Archive" if current == "index.html" else f"{title} · RBI Archive"
@@ -111,7 +110,7 @@ def page(title: str, body: str, current: str, description: str) -> str:
 </main>
 <footer class="foot">
   <img src="rbi-seal.png" alt="The RB Industries seal" width="56" height="56" loading="lazy">
-  <p>Manufacturer of anything and everything.<br>Est. Edinburgh, founded by RedBaa and BlueBaa. MIT licence.</p>
+  <p>RBI Archive by RB Industries.<br>Open source under the MIT licence.</p>
   <div class="links"><a href="{RELEASES}">Releases</a><a href="https://github.com/{REPO}/wiki">Wiki</a><a href="https://github.com/{REPO}/issues">Report a problem</a></div>
 </footer>
 </body>
@@ -166,11 +165,11 @@ def release_line(rel: dict | None) -> str:
             f'Or <a href="{RELEASES}/latest/download/rbi.jar">download rbi.jar</a> and run it with Java 21.')
 
 
-def home(svg: str, sites: int, status: str, rel: dict | None) -> str:
+def home(svg: str, sites: int, rel: dict | None) -> str:
     legend = "".join(f'<li><i style="background:{c}"></i>{esc(n)}</li>' for n, c in LEGEND)
-    floors = "".join(
-        f'<li><span class="floor" aria-label="Floor {f}">{f}</span><div class="dept">{esc(name)}<code>{esc(cmd)}</code></div><p>{esc(text)}</p></li>'
-        for f, name, cmd, text in FLOORS)
+    features = "".join(
+        f'<li><div class="dept">{esc(name)}<code>{esc(cmd)}</code></div><p>{esc(text)}</p></li>'
+        for name, cmd, text in FEATURES)
     swatches = "".join(
         f'<div class="swatch" style="background:{bg};color:{ink}">{esc(n)}<small>was: {esc(b)}</small></div>'
         for n, bg, ink, b in SEASONS)
@@ -190,9 +189,9 @@ def home(svg: str, sites: int, status: str, rel: dict | None) -> str:
 <section class="hero">
   <div>
     <h1 class="wordmark"><span class="r">R</span><span class="b">B</span>INDUSTRIES</h1>
-    <p class="tagline">Manufacturer of anything and everything.</p>
-    <p class="lede">RBI Archive files your projects, surveys your Minecraft seeds, inspects your VRChat worlds and
-      values the lot in BaaBucks. One small program, nothing else to install but Java.</p>
+    <p class="tagline">One command-line tool for project archives, Minecraft seeds and VRChat worlds.</p>
+    <p class="lede">RBI Archive indexes and snapshots your project folders, maps structures in Minecraft seeds and checks
+      Unity and VRChat world projects for common problems. A single program for Windows, macOS and Linux that needs only Java 21.</p>
     <div class="get">
       <div class="tabs" role="tablist" aria-label="How to install">{tabs}</div>
       {panels}
@@ -206,27 +205,16 @@ def home(svg: str, sites: int, status: str, rel: dict | None) -> str:
   </figure>
 </section>
 
-<section class="band" aria-labelledby="directory">
-  <h2 id="directory">Building directory</h2>
-  <p class="intro">Every department is a command. Each one prints its own help: <code>rbi help archive</code>.</p>
-  <ol class="directory">{floors}</ol>
-</section>
-
-<section class="band" aria-labelledby="memo">
-  <div class="memo">
-    <div>
-      <h2 id="memo">Today's memo</h2>
-      <p class="note">This is <code>rbi status</code> run on this repository when the site was built. The numbers are
-        real; the currency is not.</p>
-    </div>
-    <pre aria-label="Output of rbi status">{esc(status.rstrip())}</pre>
-  </div>
+<section class="band" aria-labelledby="features">
+  <h2 id="features">What it does</h2>
+  <p class="intro">Each feature is a command, and each prints its own help, for example <code>rbi help archive</code>.</p>
+  <ul class="directory">{features}</ul>
 </section>
 
 <section class="band" aria-labelledby="seasons">
   <div class="seasons">
     <div>
-      <h2 id="seasons">Marshintine Seasons</h2>
+      <h2 id="seasons">Seasons data pack</h2>
       <p class="intro">A data pack for Minecraft 26.3 that turns vanilla forests, jungles and plains into the seasons of
         Marshintine, with leaf litter, fallen trees and hay bales. Colours change straight away, even in chunks you've
         explored; new features grow in new chunks.</p>
@@ -276,8 +264,7 @@ def build(args) -> None:
 
     rel = json.loads(Path(args.release).read_text()) if args.release and Path(args.release).exists() else None
     svg, sites = survey_plate(Path(args.map).read_text(encoding="utf-8"))
-    status = Path(args.status).read_text(encoding="utf-8")
-    (out / "index.html").write_text(page("Home", home(svg, sites, status, rel), "index.html",
+    (out / "index.html").write_text(page("Home", home(svg, sites, rel), "index.html",
                                          "RBI Archive: a project file database, Minecraft seed surveyor and VRChat world inspector."),
                                     encoding="utf-8")
     for i, (f, pg, t) in enumerate(GUIDE):
@@ -285,9 +272,9 @@ def build(args) -> None:
         (out / pg).write_text(page(title, body, pg if pg in ("getting-started.html", "guide.html", "lore.html") else "",
                                    f"RBI Archive guide: {t}."), encoding="utf-8")
     (out / "404.html").write_text(page("Not found", """
-<section class="band"><h2>This page went to OW2</h2>
-<p class="intro">It isn't here. It might have been moved, or traded to a dealer between worlds.</p>
-<div class="actions"><a class="button" href="index.html">Back to the lobby</a></div></section>""", "", "Page not found.")
+<section class="band"><h2>Page not found</h2>
+<p class="intro">This page doesn't exist or has moved.</p>
+<div class="actions"><a class="button" href="index.html">Go to the home page</a></div></section>""", "", "Page not found.")
                               .replace("<head>", '<head>\n<base href="/rbi/">', 1), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     print(f"Built {out}: home + {len(GUIDE)} guide pages, {sites} map sites")
@@ -296,7 +283,7 @@ def build(args) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--map", required=True)
-    ap.add_argument("--status", required=True)
+    ap.add_argument("--status")
     ap.add_argument("--release")
     ap.add_argument("--out", default=str(ROOT / "_site"))
     build(ap.parse_args())

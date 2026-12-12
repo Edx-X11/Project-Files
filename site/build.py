@@ -54,6 +54,8 @@ FEATURES = [  # (what it is, command, what it does)
     ("Verified file bundles", "rbi crate", "Pack files into a .rbicrate with a SHA-256 for every file. Double-click one to look "
      "inside; unpacking stops if anything has been changed."),
     ("Project summary", "rbi status", "A one-screen report of what's in the archive: files, lines and size by project and category."),
+    ("Weather", "rbi weather", "Live weather for 48 places, or where you are: the board from E_DX's VRChat worlds, with a "
+     "3-day forecast, in your terminal."),
     ("System info", "rbi baafetch", "Your OS, CPU, memory and every GPU at a glance, on Linux, Windows and macOS."),
     ("Minecraft data pack", "datapacks/", "Marshintine Seasons for Minecraft 26.3: seasonal forests, rainforests and meadows."),
 ]

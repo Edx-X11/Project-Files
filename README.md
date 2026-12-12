@@ -8,6 +8,8 @@
 
 *Manufacturer of anything and everything.*
 
+A free, open-source command-line tool for Windows, macOS and Linux: archive and search your project folders, find Minecraft seed structures and slime chunks, check VRChat and Unity world projects, and show live weather. **[Website](https://edx-x11.github.io/rbi/)**
+
 [![Java 21](https://img.shields.io/badge/Java-21-E0A458?style=for-the-badge&labelColor=241A17)](https://adoptium.net/)
 [![Build](https://img.shields.io/github/actions/workflow/status/Edx-X11/rbi/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=241A17&color=4FA3A8)](https://github.com/Edx-X11/rbi/actions/workflows/ci.yml)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-4FA3A8?style=for-the-badge&labelColor=241A17)](pom.xml)

@@ -243,6 +243,8 @@ pre code { background: none; padding: 0; font-size: 0.82rem; }
 }
 .foot img { width: 56px; height: 56px; }
 .foot .links { margin-left: auto; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+/* "More by E_DX": the other projects, on a line of their own */
+.foot .more { flex-basis: 100%; font-size: 0.9em; line-height: 1.6; }
 
 /* ------------------------------------------------------------------ page transitions */
 

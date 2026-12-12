@@ -26,6 +26,14 @@ REPO = "Edx-X11/rbi"
 SITE_URL = "https://edx-x11.github.io/rbi/"
 RELEASES = f"https://github.com/{REPO}/releases"
 
+# what each guide page says in search results
+GUIDE_DESC = {
+    "getting-started.html": "Install RBI Archive on Windows, macOS or Linux: set up Java 21, run the one-line installer, archive your first project and survey a Minecraft seed.",
+    "guide.html": "Every RBI Archive command explained: archive projects, check VRChat and Unity world assets, map Minecraft seed structures, crates and live weather.",
+    "architecture.html": "How RBI Archive works inside: the shape of the code, on-disk formats, .rbicrate files, the Minecraft structure maths and the VRChat world checks.",
+    "lore.html": "The story behind RB Industries and the RBI Archive: the fictional company, its multiverse, and how the lore ties into the tool.",
+    "roadmap.html": "What's planned next for RBI Archive and how to contribute: reporting problems, suggesting features and sending pull requests on GitHub.",
+}
 GUIDE = [  # (wiki file, page, nav title)
     ("Getting-Started.md", "getting-started.html", "Getting started"),
     ("User-Guide-and-Commands.md", "guide.html", "Commands"),
@@ -84,7 +92,8 @@ def jsonld(rel: dict | None) -> str:
         "url": SITE_URL, "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux (Java 21)",
         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
         "license": "https://opensource.org/licenses/MIT", "downloadUrl": RELEASES, "image": SITE_URL + "rbi-banner.png",
-        "author": {"@type": "Person", "name": "Maddie/Matta", "alternateName": "E_DX", "url": "https://maddie.etworks.xyz/"},
+        "author": {"@type": "Person", "name": "Maddie/Matta", "alternateName": "E_DX", "url": "https://maddie.etworks.xyz/",
+                   "sameAs": ["https://github.com/Edx-X11", "https://orcid.org/0009-0005-7074-9329"]},
         "sameAs": [f"https://github.com/{REPO}"],
     }
     if rel and rel.get("tag_name"):
@@ -92,12 +101,12 @@ def jsonld(rel: dict | None) -> str:
     return '\n<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
-def page(title: str, body: str, current: str, description: str, path: str = "", extra_head: str = "") -> str:
+def page(title: str, body: str, current: str, description: str, path: str = "", extra_head: str = "", robots: str = "index, follow") -> str:
     nav = [("index.html", "Home"), ("getting-started.html", "Get started"), ("guide.html", "Commands"),
            (RELEASES, "Releases"), (f"https://github.com/{REPO}", "GitHub")]
     links = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>' for href, label in nav)
-    full_title = ("RBI Archive: archive projects, search Minecraft seeds, check VRChat worlds" if current == "index.html"
+    full_title = ("RBI Archive: archive tool, Minecraft seed finder, VRChat checks" if current == "index.html"
                   else f"{title} · RBI Archive")
     canonical = SITE_URL + ("" if path in ("", "index.html") else path)
     return f"""<!doctype html>
@@ -107,6 +116,7 @@ def page(title: str, body: str, current: str, description: str, path: str = "", 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#160c12">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -136,6 +146,11 @@ def page(title: str, body: str, current: str, description: str, path: str = "", 
   <img src="rbi-seal.png" alt="The RB Industries seal" width="56" height="56" loading="lazy">
   <p>RBI Archive by RB Industries.<br>Open source under the MIT licence.</p>
   <div class="links"><a href="{RELEASES}">Releases</a><a href="https://github.com/{REPO}/wiki">Wiki</a><a href="https://github.com/{REPO}/issues">Report a problem</a></div>
+  <nav class="more" aria-label="More by E_DX">Made by <a href="https://maddie.etworks.xyz/">Maddie/Matta (E_DX)</a>. More by E_DX:
+    <a href="https://quill.etworks.xyz/">EDX Quill</a>,
+    <a href="https://edx-x11.github.io/E_DX-s-weather-script/">EDX Live Weather</a>,
+    <a href="https://edx-x11.github.io/EDX-Screen-Terminal-Plus/">EDX Screen Terminal Plus</a> and
+    <a href="https://edx-x11.github.io/E_DX-Rose/">E_DX Rose</a>.</nav>
 </footer>
 </body>
 </html>
@@ -289,25 +304,25 @@ def build(args) -> None:
     rel = json.loads(Path(args.release).read_text()) if args.release and Path(args.release).exists() else None
     svg, sites = survey_plate(Path(args.map).read_text(encoding="utf-8"))
     (out / "index.html").write_text(page("Home", home(svg, sites, rel), "index.html",
-                                         "RBI Archive (rbi) is a free command-line tool for Windows, macOS and Linux: archive "
-                                         "project folders, search Minecraft seeds and map structures, check VRChat world projects, "
-                                         "and show live weather.", "index.html", jsonld(rel)),
+                                         "RBI Archive (rbi): a free command-line tool for Windows, macOS and Linux to archive projects, "
+                                         "find Minecraft seed structures and check VRChat worlds.", "index.html", jsonld(rel)),
                                     encoding="utf-8")
     for i, (f, pg, t) in enumerate(GUIDE):
         title, body = guide_page(i, (ROOT / "wiki" / f).read_text(encoding="utf-8"))
         (out / pg).write_text(page(title, body, pg if pg in ("getting-started.html", "guide.html", "lore.html") else "",
-                                   f"RBI Archive guide: {t}.", pg), encoding="utf-8")
+                                   GUIDE_DESC[pg], pg), encoding="utf-8")
     (out / "404.html").write_text(page("Not found", """
 <section class="band"><h2>Page not found</h2>
 <p class="intro">This page doesn't exist or has moved.</p>
-<div class="actions"><a class="button" href="index.html">Go to the home page</a></div></section>""", "", "Page not found.", "",
-                                       '\n<meta name="robots" content="noindex">')
+<div class="actions"><a class="button" href="index.html">Go to the home page</a></div></section>""", "",
+                                       "This page isn't on the RBI Archive website. Go back to the home page for downloads, guides and commands.",
+                                       "", robots="noindex")
                               .replace("<head>", '<head>\n<base href="/rbi/">', 1), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     # every page, for search engines (submit SITE_URL + "sitemap.xml" in Google Search Console)
     urls = [SITE_URL] + [SITE_URL + pg for _, pg, _ in GUIDE]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+                                     + "".join(f"  <url><loc>{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     print(f"Built {out}: home + {len(GUIDE)} guide pages, {sites} map sites")
 
 

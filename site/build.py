@@ -74,12 +74,32 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def page(title: str, body: str, current: str, description: str) -> str:
+def jsonld(rel: dict | None) -> str:
+    """What search engines read as "this is a free app, by this person" (schema.org)."""
+    data = {
+        "@context": "https://schema.org", "@type": "SoftwareApplication",
+        "name": "RBI Archive", "alternateName": ["rbi", "rbi.jar", "RBIndustries Archive"],
+        "description": "A free, single-file command-line tool: archive and snapshot project folders, search Minecraft seeds "
+                       "and map structures, check Unity and VRChat world projects, pack verified .rbicrate bundles, and show live weather.",
+        "url": SITE_URL, "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux (Java 21)",
+        "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+        "license": "https://opensource.org/licenses/MIT", "downloadUrl": RELEASES, "image": SITE_URL + "rbi-banner.png",
+        "author": {"@type": "Person", "name": "Maddie/Matta", "alternateName": "E_DX", "url": "https://maddie.etworks.xyz/"},
+        "sameAs": [f"https://github.com/{REPO}"],
+    }
+    if rel and rel.get("tag_name"):
+        data["softwareVersion"] = rel["tag_name"].lstrip("v")
+    return '\n<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def page(title: str, body: str, current: str, description: str, path: str = "", extra_head: str = "") -> str:
     nav = [("index.html", "Home"), ("getting-started.html", "Get started"), ("guide.html", "Commands"),
            (RELEASES, "Releases"), (f"https://github.com/{REPO}", "GitHub")]
     links = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>' for href, label in nav)
-    full_title = "RBI Archive" if current == "index.html" else f"{title} · RBI Archive"
+    full_title = ("RBI Archive: archive projects, search Minecraft seeds, check VRChat worlds" if current == "index.html"
+                  else f"{title} · RBI Archive")
+    canonical = SITE_URL + ("" if path in ("", "index.html") else path)
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -91,7 +111,11 @@ def page(title: str, body: str, current: str, description: str) -> str:
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{SITE_URL}rbi-banner.png">
-<meta property="og:url" content="{SITE_URL}{'' if current == 'index.html' else current}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RBI Archive">
+<meta name="author" content="Maddie/Matta (E_DX)">{extra_head}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="rbi-seal.png">
 <link rel="preload" href="fonts/SourceSans3.woff" as="font" type="font/woff" crossorigin>
@@ -265,18 +289,25 @@ def build(args) -> None:
     rel = json.loads(Path(args.release).read_text()) if args.release and Path(args.release).exists() else None
     svg, sites = survey_plate(Path(args.map).read_text(encoding="utf-8"))
     (out / "index.html").write_text(page("Home", home(svg, sites, rel), "index.html",
-                                         "RBI Archive: a project file database, Minecraft seed surveyor and VRChat world inspector."),
+                                         "RBI Archive (rbi) is a free command-line tool for Windows, macOS and Linux: archive "
+                                         "project folders, search Minecraft seeds and map structures, check VRChat world projects, "
+                                         "and show live weather.", "index.html", jsonld(rel)),
                                     encoding="utf-8")
     for i, (f, pg, t) in enumerate(GUIDE):
         title, body = guide_page(i, (ROOT / "wiki" / f).read_text(encoding="utf-8"))
         (out / pg).write_text(page(title, body, pg if pg in ("getting-started.html", "guide.html", "lore.html") else "",
-                                   f"RBI Archive guide: {t}."), encoding="utf-8")
+                                   f"RBI Archive guide: {t}.", pg), encoding="utf-8")
     (out / "404.html").write_text(page("Not found", """
 <section class="band"><h2>Page not found</h2>
 <p class="intro">This page doesn't exist or has moved.</p>
-<div class="actions"><a class="button" href="index.html">Go to the home page</a></div></section>""", "", "Page not found.")
+<div class="actions"><a class="button" href="index.html">Go to the home page</a></div></section>""", "", "Page not found.", "",
+                                       '\n<meta name="robots" content="noindex">')
                               .replace("<head>", '<head>\n<base href="/rbi/">', 1), encoding="utf-8")
     (out / ".nojekyll").write_text("")
+    # every page, for search engines (submit SITE_URL + "sitemap.xml" in Google Search Console)
+    urls = [SITE_URL] + [SITE_URL + pg for _, pg, _ in GUIDE]
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     print(f"Built {out}: home + {len(GUIDE)} guide pages, {sites} map sites")
 
 

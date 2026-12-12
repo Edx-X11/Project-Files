@@ -20,10 +20,10 @@ public final class SvgMap {
     /** Largest area that can be drawn: 6000 blocks from the centre. */
     public static final int MAX_RADIUS = 6000;
 
-    private static final String BG = "#241A17";
-    private static final String GRID = "#3B2C26";
-    private static final String TEXT = "#F3E6D3";
-    private static final String DIM = "#A8957F";
+    private static final String BG = "#160C12";
+    private static final String GRID = "#331A26";
+    private static final String TEXT = "#F1DFE3";
+    private static final String DIM = "#B9A0A7";
     private static final String SLIME = "#8FAE7A";
     private static final Map<StructureType, String> COLOURS = new EnumMap<>(Map.ofEntries(
             Map.entry(StructureType.VILLAGE, "#E0A458"), Map.entry(StructureType.PILLAGER_OUTPOST, "#C8414B"),
@@ -62,7 +62,7 @@ public final class SvgMap {
 
         StringBuilder svg = new StringBuilder(64_000);
         svg.append(String.format(Locale.ROOT,
-                "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 0 %d %d\" font-family=\"Bitter, Rockwell, Georgia, serif\">%n",
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 0 %d %d\" font-family=\"Source Sans 3, Segoe UI, system-ui, sans-serif\">%n",
                 size, size + legendH, size, size + legendH));
         svg.append("<rect width=\"100%\" height=\"100%\" fill=\"").append(BG).append("\"/>\n");
         svg.append(String.format(Locale.ROOT, "<text x=\"%d\" y=\"24\" fill=\"%s\" font-size=\"16\" font-weight=\"600\">Seed %d · Minecraft %s · %d blocks around %d, %d</text>%n",

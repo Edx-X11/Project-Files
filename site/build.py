@@ -62,12 +62,12 @@ FLOORS = [
 ]
 
 SEASONS = [  # name, colour, ink, vanilla biome  (colours from tools/build_rbi_datapack.py)
-    ("Autumn Woods", "#d9822b", "#241a17", "forest"),
-    ("RedBaa's Rust Woods", "#9c3b2a", "#f3e6d3", "dark forest"),
-    ("Seasonal Birchwood", "#b8ac58", "#241a17", "birch forest"),
-    ("Harbour Rainforest", "#4fa3a8", "#241a17", "jungle"),
-    ("Temperate Rainforest", "#4f7f3a", "#f3e6d3", "old-growth taiga"),
-    ("Marshintine Pastures", "#e8c27f", "#241a17", "plains and meadow"),
+    ("Autumn Woods", "#d9822b", "#160c12", "forest"),
+    ("RedBaa's Rust Woods", "#9c3b2a", "#f1dfe3", "dark forest"),
+    ("Seasonal Birchwood", "#b8ac58", "#160c12", "birch forest"),
+    ("Harbour Rainforest", "#4fa3a8", "#160c12", "jungle"),
+    ("Temperate Rainforest", "#4f7f3a", "#f1dfe3", "old-growth taiga"),
+    ("Marshintine Pastures", "#e8c27f", "#160c12", "plains and meadow"),
 ]
 
 
@@ -88,14 +88,15 @@ def page(title: str, body: str, current: str, description: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="theme-color" content="#241a17">
+<meta name="theme-color" content="#160c12">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{SITE_URL}rbi-banner.png">
 <meta property="og:url" content="{SITE_URL}{'' if current == 'index.html' else current}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="rbi-seal.png">
-<link rel="preload" href="fonts/Bitter.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/SourceSans3.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Gelasio.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="rbi.css">
 <script src="rbi.js" defer></script>
 </head>
